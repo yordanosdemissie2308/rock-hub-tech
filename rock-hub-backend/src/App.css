@@ -1,0 +1,26 @@
+﻿.auth-shell { display: grid; min-height: 100vh; grid-template-columns: minmax(320px, 1fr) minmax(360px, .9fr); background: #090a0b; color: #f5f2ea; }
+.auth-aside { display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; padding: clamp(24px, 5vw, 65px); background: radial-gradient(circle at 90% 8%, #d7af5522, transparent 35%), #101112; color: white; }
+.auth-aside h1 { max-width: 540px; margin: 13px 0; font: 600 clamp(34px, 4vw, 54px)/1.08 Manrope, sans-serif; letter-spacing: -.05em; }
+.auth-aside p:not(.eyebrow) { max-width: 450px; color: #ffffffa3; font-size: 14px; line-height: 1.8; }
+.auth-aside > small { color: #ffffff70; font-size: 10px; }
+.auth-main { display: grid; place-items: center; padding: 26px; background: #090a0b; }
+.auth-panel { display: grid; width: min(430px, 100%); gap: 17px; padding: clamp(22px, 4vw, 36px); border-color: #35332d; background: #141516; color: #f5f2ea; }
+.auth-panel h2 { margin: -6px 0 -13px; color: #fff; font-size: 26px; }
+.auth-panel > .muted { margin: 0; color: #a5a5a1; }
+.auth-panel > small { font-size: 10px; line-height: 1.55; }
+.auth-panel label { color: #d6d3cb; }
+.auth-panel input:not([type=checkbox]) { border-color: #44433d; background: #0d0e0f; color: #fff; }
+.auth-panel input:not([type=checkbox]):focus { border-color: #d7af55; outline: 2px solid #d7af5538; }
+.auth-panel .button.primary { background: #d7af55; color: #16130b; }
+.auth-panel .button.primary:hover { background: #e7c66e; }
+.auth-panel .button.primary:disabled { cursor: wait; opacity: .7; }
+.password-field { display: flex; align-items: stretch; gap: 8px; }
+.password-field input { min-width: 0; flex: 1; }
+.password-toggle { border: 1px solid #44433d; border-radius: 8px; padding: 0 12px; background: #202122; color: #e5c36b; font-size: 11px; font-weight: 700; }
+.auth-link { justify-self: start; border: 0; padding: 0; background: transparent; color: #e5c36b; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.auth-link:disabled { cursor: wait; opacity: .6; }
+.auth-panel .show-password-option { display: flex; grid-template-columns: auto 1fr; align-items: center; justify-content: start; gap: 8px; }
+.auth-panel .show-password-option input { accent-color: #d7af55; }
+.auth-notice { margin: 0; color: #b9dfbd; font-size: 12px; line-height: 1.6; }
+.auth-panel .alert { border-color: #74433d; background: #291817; color: #ffd3cd; }
+@media (max-width: 720px) { .auth-shell { grid-template-columns: 1fr; } .auth-aside { display: none; } .auth-main { min-height: 100vh; } }

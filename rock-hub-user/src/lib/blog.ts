@@ -1,0 +1,9 @@
+import type {BlogCategory,BlogPost} from '@/lib/blog-types'
+export type {BlogCategory,BlogImage,BlogPost,BlogTerm} from '@/lib/blog-types'
+export type BlogPostList={docs:BlogPost[];totalDocs:number;available:boolean}
+const base=(process.env.ROCK_HUB_BACKEND_URL||process.env.NEXT_PUBLIC_API_URL||'http://localhost:4000').replace(/\/$/,'')
+async function api<T>(path:string):Promise<T>{const response=await fetch(base+'/api'+path,{cache:'no-store'});if(!response.ok)throw new Error('Backend request failed');const body=await response.json() as {success:boolean;data:T};if(!body.success)throw new Error('Backend request failed');return body.data}
+export async function getBlogCategories():Promise<BlogCategory[]>{try{return (await api<{docs:BlogCategory[]}>('/blog-categories?limit=100')).docs}catch{return []}}
+export async function getPublishedPostSlugs(destination?:'blog'|'insights'):Promise<string[]>{try{const suffix=destination?'&destination='+destination:'';const first=await api<{docs:Array<{slug:string}>;totalPages:number}>('/posts?limit=100&page=1'+suffix);const pages=await Promise.all(Array.from({length:Math.min(99,Math.max(0,first.totalPages-1))},(_,i)=>api<{docs:Array<{slug:string}>}>('/posts?limit=100&page='+(i+2)+suffix)));return [...first.docs,...pages.flatMap(p=>p.docs)].map(p=>p.slug)}catch{return []}}
+export async function getBlogPosts(destination:'blog'|'insights'='insights'):Promise<BlogPostList>{try{const r=await api<{docs:BlogPost[];totalDocs:number}>('/posts?limit=12&destination='+destination);return {...r,available:true}}catch{return {docs:[],totalDocs:0,available:false}}}
+export async function getBlogPostBySlug(slug:string,destination?:'blog'|'insights'):Promise<BlogPost|null>{try{return await api<BlogPost>('/posts/slug/'+encodeURIComponent(slug)+(destination?'?destination='+destination:''))}catch{return null}}

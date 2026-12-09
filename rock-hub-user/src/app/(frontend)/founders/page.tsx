@@ -1,0 +1,6 @@
+import type { Metadata } from 'next'
+import { PageIntro } from '@/components/CompanySite'
+import { founders } from '@/lib/company'
+
+export const metadata: Metadata = { title: 'Founders', description: 'Meet the seven Rock Hub Technology co-founders and their leadership focus areas.' }
+export default function FoundersPage(){return <main><PageIntro kicker="Founders and leadership" title="Seven co-founders. One shared direction." description="Our co-founders operate across Ethiopia and the United States, bringing complementary leadership focus areas to a cooperative technology ecosystem."/><section className="section-wrap"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{founders.map((founder,i)=><article key={founder.name} className="surface-card"><div className="portrait-placeholder light">{founder.name.split(' ').map(s=>s[0]).join('')}</div><p className="mt-6 text-[10px] uppercase tracking-[.18em] text-[#987522]">Co-founder · 0{i+1}</p><h2 className="mt-2 text-xl">{founder.name}</h2><p className="mt-2 text-sm leading-6 text-black/55">{founder.focus}</p><p className="mt-5 text-[10px] text-black/35">Professional portrait to be supplied</p></article>)}</div></section></main>}

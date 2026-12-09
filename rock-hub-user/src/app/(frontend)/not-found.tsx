@@ -1,0 +1,3 @@
+import Link from 'next/link'
+
+export default function NotFound(){return <main className="not-found-page"><div className="not-found-mark" aria-hidden="true">404</div><p className="eyebrow dark mt-7">Page not found</p><h1 className="section-title mt-3">This path isn’t part of the journey.</h1><p className="mt-4 max-w-lg text-sm leading-7 text-black/55">The page may have moved, or the link may be incorrect. Return to the home page or explore the technology portfolio.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/" className="button-dark">Go home</Link><Link href="/technologies" className="button-outline light-outline">Explore technologies</Link></div></main>}

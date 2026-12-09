@@ -1,0 +1,10 @@
+{
+  "description": "Explore ROCKTECH’s software development, technology solutions, projects, and partnerships, and connect with its team to plan a digital transformation.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
