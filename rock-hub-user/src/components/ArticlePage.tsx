@@ -12,6 +12,8 @@ export type ArticleRouteProps = { params: Promise<{ slug: string }> }
 type Destination = 'blog' | 'insights'
 const route = (destination: Destination) => destination === 'blog' ? '/blog' : '/insights'
 
+export const dynamicParams = true
+
 export async function articleStaticParams(destination: Destination) {
   const slugs = await getPublishedPostSlugs(destination)
   return slugs.map((slug) => ({ slug }))

@@ -2,10 +2,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { company, technologies } from '@/lib/company'
-import { services } from '@/lib/rocktech-content'
 import { PostCard } from '@/components/BlogComponents'
 import { getBlogPosts } from '@/lib/blog'
+import { company } from '@/lib/company'
+import { getSiteContent } from '@/lib/site-content'
 
 export const metadata: Metadata = {
   title: 'Home',
@@ -14,9 +14,15 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const blogResult = await getBlogPosts()
+  const [blogResult, content] = await Promise.all([getBlogPosts(), getSiteContent()])
   const latestPosts = blogResult.docs.slice(0, 3)
-  const projects = technologies.slice(0, 3)
+  const home = content.home
+  const hero = home.hero
+  const heroLogoUrl = ['/images/rock-logo.png', '/images/rock-hub-log.jpg'].includes(hero.logo.url)
+    ? '/images/rock-hub-logo.jpg'
+    : hero.logo.url || '/images/rock-hub-logo.jpg'
+  const services = content.services.items.filter(service => service.visible)
+  const projects = content.portfolio.projects.filter(project => project.visible && project.featured).slice(0, home.platforms.count)
 
   return (
     <main>
@@ -37,74 +43,55 @@ export default async function HomePage() {
             <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#c6a45c]/30 bg-[#c6a45c]/5 px-4 py-2">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#c6a45c]" />
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d8bd7b]">
-                Technology • Innovation • Excellence
+                {hero.eyebrow}
               </span>
             </div>
 
             <h1 className="max-w-2xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
-              Building
+              {hero.titleLead}
               <span className="block text-[#c6a45c]">
-                Tomorrow&apos;s
+                {hero.titleAccent}
               </span>
-              Digital World.
+              {hero.titleTail}
             </h1>
 
             <p className="mt-7 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
-              Rock Hub Technology builds digital platforms and software
-              that connect industries and support Ethiopia&apos;s digital
-              future. We deliver innovative technology solutions that
-              empower businesses to grow, transform, and succeed.
+              {hero.description}
             </p>
 
             {/* Existing site navigation destinations */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
-                href="/contact"
+                href={hero.primary.href}
                 className="group inline-flex items-center gap-3 rounded-lg bg-[#c6a45c] px-7 py-4 text-sm font-bold text-[#080d0a] transition-all duration-300 hover:-translate-y-1 hover:bg-[#dfc17c] hover:shadow-[0_12px_35px_rgba(198,164,92,0.25)]"
               >
-                Start a Conversation
+                {hero.primary.label}
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>
 
               <Link
-                href="/services"
+                href={hero.secondary.href}
                 className="inline-flex items-center gap-3 rounded-lg border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:border-[#c6a45c] hover:bg-[#c6a45c]/10 hover:text-[#d8bd7b]"
               >
-                Explore Services
+                {hero.secondary.label}
                 <span>↗</span>
               </Link>
             </div>
 
             {/* Hero highlights */}
             <div className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-7">
-              <div>
-                <p className="text-lg font-bold text-[#c6a45c] sm:text-2xl">
-                  Innovation
-                </p>
-                <p className="mt-2 text-xs text-gray-500 sm:text-sm">
-                  Forward Thinking
-                </p>
-              </div>
-
-              <div>
-                <p className="text-lg font-bold text-[#c6a45c] sm:text-2xl">
-                  Quality
-                </p>
-                <p className="mt-2 text-xs text-gray-500 sm:text-sm">
-                  Excellence First
-                </p>
-              </div>
-
-              <div>
-                <p className="text-lg font-bold text-[#c6a45c] sm:text-2xl">
-                  Impact
-                </p>
-                <p className="mt-2 text-xs text-gray-500 sm:text-sm">
-                  Results Driven
-                </p>
-              </div>
+              {hero.highlights.map((highlight) => (
+                <div key={highlight.title}>
+                  <p className="text-lg font-bold text-[#c6a45c] sm:text-2xl">
+                    {highlight.title}
+                  </p>
+                  <p className="mt-2 text-xs text-gray-500 sm:text-sm">
+                    {highlight.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -128,8 +115,8 @@ export default async function HomePage() {
               {/* Company logo */}
               <div className="hero-logo-wrap relative z-10 flex h-full w-full items-center justify-center">
                 <Image
-                  src="/images/rock-logo.png"
-                  alt="Rock Hub Technology company logo"
+                  src={heroLogoUrl}
+                  alt={hero.logo.alt || 'Rock Hub Technology company logo'}
                   width={900}
                   height={900}
                   priority
@@ -170,24 +157,21 @@ export default async function HomePage() {
       {/* OUR PHILOSOPHY */}
       <section className="section-wrap grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
         <div>
-          <p className="eyebrow dark">Our philosophy</p>
+          <p className="eyebrow dark">{home.philosophy.eyebrow}</p>
           <h2 className="section-title mt-4">
-            We believe in building <em>together.</em>
+            {home.philosophy.title} <em>{home.philosophy.accent}</em>
           </h2>
         </div>
 
         <div>
           <p className="text-xl leading-9">
-            “Technology moves further when it serves real needs and brings people together.”
+            {home.philosophy.quote}
           </p>
           <p className="mt-5 max-w-2xl leading-8 text-black/65">
-            Rock Hub Technology is a technology hub advancing Ethiopia’s
-            digital future through cooperation and product engineering.
-            Our work connects ideas, industries, and people through useful
-            digital platforms.
+            {home.philosophy.body}
           </p>
-          <Link href="/about" className="text-link mt-7 inline-block">
-            Get to know Rock Hub →
+          <Link href={home.philosophy.link.href} className="text-link mt-7 inline-block">
+            {home.philosophy.link.label} →
           </Link>
         </div>
       </section>
@@ -197,24 +181,24 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl">
           <div className="section-heading">
             <div>
-              <p className="eyebrow dark">What we do</p>
+              <p className="eyebrow dark">{home.services.eyebrow}</p>
               <h2 className="section-title mt-4">
-                Software shaped around <em>your goals.</em>
+                {home.services.title} <em>{home.services.accent}</em>
               </h2>
             </div>
-            <Link href="/services" className="text-link">
-              Explore all services →
+            <Link href={home.services.link.href} className="text-link">
+              {home.services.link.label} →
             </Link>
           </div>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {services.slice(0, 6).map((service, index) => (
+            {services.slice(0, home.services.count).map((service, index) => (
               <article key={service.title} className="surface-card home-service">
                 <span className="service-index">0{index + 1}</span>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <Link href={`/services#service-${index + 1}`}>
-                  Learn more <span aria-hidden="true">↗</span>
+                  Learn more <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}
@@ -226,19 +210,20 @@ export default async function HomePage() {
       <section className="section-wrap">
         <div className="section-heading">
           <div>
-            <p className="eyebrow dark">Selected platforms</p>
+            <p className="eyebrow dark">{home.platforms.eyebrow}</p>
             <h2 className="section-title mt-4">
-              Digital products with <em>real purpose.</em>
+              {home.platforms.title} <em>{home.platforms.accent}</em>
             </h2>
           </div>
-          <Link href="/portfolio" className="text-link">
-            See the portfolio →
+          <Link href={home.platforms.link.href} className="text-link">
+            {home.platforms.link.label} →
           </Link>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {projects.map((project, index) => (
             <article key={project.slug} className="surface-card featured-project">
+              {project.image?.url && <div className="mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-[#f3f5f0]"><img src={project.image.url} alt={project.image.alt || project.name} className="h-full w-full object-cover"/></div>}
               <span className="project-number">0{index + 1}</span>
               <p className="eyebrow dark mt-5">{project.sector}</p>
               <h3>{project.name}</h3>
@@ -255,25 +240,23 @@ export default async function HomePage() {
       <section className="stack-section">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[.8fr_1.2fr] lg:px-10">
           <div>
-            <p className="eyebrow">Built on a thoughtful foundation</p>
+            <p className="eyebrow">{home.stack.eyebrow}</p>
             <h2 className="section-title mt-4 text-white">
-              Tools chosen to <em>fit the work.</em>
+              {home.stack.title} <em>{home.stack.accent}</em>
             </h2>
             <p className="mt-5 text-sm leading-7 text-white/65">
-              We select technologies based on the product, delivery context,
-              and support needs. The current website and platform workspace
-              use modern web application technologies.
+              {home.stack.body}
             </p>
             <Link
-              href="/services#technology-in-current-use"
+              href={home.stack.link.href}
               className="text-link mt-7 inline-block text-white"
             >
-              See current technology evidence →
+              {home.stack.link.label} →
             </Link>
           </div>
 
           <div className="stack-mini-grid">
-            {['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Payload CMS'].map(
+            {home.stack.items.map(
               (item, index) => (
                 <div key={item}>
                   <span>0{index + 1}</span>
@@ -289,35 +272,19 @@ export default async function HomePage() {
       <section className="section-wrap">
         <div className="section-heading">
           <div>
-            <p className="eyebrow dark">Why work with us</p>
+            <p className="eyebrow dark">{home.why.eyebrow}</p>
             <h2 className="section-title mt-4">
-              A focused partner for <em>meaningful work.</em>
+              {home.why.title} <em>{home.why.accent}</em>
             </h2>
           </div>
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {[
-            [
-              '01',
-              'Grounded in the problem',
-              'We start with the people, workflows, and outcomes the software needs to serve.',
-            ],
-            [
-              '02',
-              'Designed for change',
-              'Clear architecture and careful product decisions help teams evolve what they build.',
-            ],
-            [
-              '03',
-              'Built in partnership',
-              'Regular feedback keeps priorities visible and decisions connected to your team.',
-            ],
-          ].map(([n, title, body]) => (
-            <article key={n} className="value-card">
-              <span>{n}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
+          {home.why.items.map((item, index) => (
+            <article key={item.title} className="value-card">
+              <span>0{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </article>
           ))}
         </div>
@@ -326,38 +293,17 @@ export default async function HomePage() {
       {/* OUR PROCESS */}
       <section className="bg-[#133b2e] px-5 py-20 text-white lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <p className="eyebrow">From first conversation to launch</p>
+          <p className="eyebrow">{home.process.eyebrow}</p>
           <h2 className="section-title mt-4 text-white">
-            A clear path from idea to <em>working software.</em>
+            {home.process.title} <em>{home.process.accent}</em>
           </h2>
 
           <div className="process-steps mt-10">
-            {[
-              [
-                '01',
-                'Discover',
-                'Understand the users, goals, constraints, and current systems.',
-              ],
-              [
-                '02',
-                'Plan',
-                'Shape the product scope and technical approach together.',
-              ],
-              [
-                '03',
-                'Build',
-                'Develop in reviewed increments with quality checks throughout.',
-              ],
-              [
-                '04',
-                'Evolve',
-                'Support the product and improve it as needs change.',
-              ],
-            ].map(([n, title, body]) => (
-              <article key={n}>
-                <span>{n}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
+            {home.process.steps.map((step, index) => (
+              <article key={step.title}>
+                <span>0{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
               </article>
             ))}
           </div>

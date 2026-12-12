@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react'
+import Image from 'next/image'
 
 const paths: Record<string, React.ReactNode> = {
   arrow: (
@@ -178,24 +179,10 @@ export function Brand({ light = false }: { light?: boolean }) {
   return (
     <a
       href="/#home"
-      aria-label="ROCKTECH home"
-      className={`inline-flex shrink-0 items-center gap-2.5 ${light ? 'text-white' : 'text-forest'}`}
+      aria-label="Rock Hub Technology home"
+      className={`inline-flex shrink-0 items-center ${light ? 'text-white' : 'text-forest'}`}
     >
-      <svg width="38" height="43" viewBox="0 0 38 43" fill="none" aria-hidden="true">
-        <path d="M4 11 19 2l15 9v20l-8 5V16l-7-4-7 4v20l-8-5V11Z" fill="currentColor" />
-        <path d="m14 20 20 11-15 9-5-3 12-7-12-7v-3Z" fill="#C5A15B" />
-        <path d="m4 11 8 5 7-4 7 4 8-5-15-9L4 11Z" fill="#C5A15B" />
-      </svg>
-      <span>
-        <span className="block text-[25px] font-extrabold leading-none tracking-[-1.2px]">
-          ROCK<span className="font-normal">TECH</span>
-        </span>
-        <span
-          className={`mt-1.5 block text-[8px] font-medium tracking-[2.1px] ${light ? 'text-white/55' : 'text-forest/65'}`}
-        >
-          ROCK HUB TECH SOLUTION
-        </span>
-      </span>
+      <Image src="/images/rock-hub-logo.jpg" alt="" width={144} height={96} className="h-14 w-[84px] object-contain sm:h-16 sm:w-24" />
     </a>
   )
 }

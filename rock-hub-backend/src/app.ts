@@ -13,7 +13,7 @@ declare module 'fastify' { interface FastifyRequest { admin?: {id:string;email:s
 export async function buildApp(){
  const app=Fastify({logger:true,trustProxy:false})
  await app.register(helmet)
- await app.register(cors,{credentials:true,origin:(origin,cb)=>!origin||corsOrigins.includes(origin)?cb(null,true):cb(null,false)})
+ await app.register(cors,{credentials:true,methods:['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS'],allowedHeaders:['Content-Type','Idempotency-Key'],origin:(origin,cb)=>!origin||corsOrigins.includes(origin)?cb(null,true):cb(null,false)})
  await app.register(cookie)
  await app.register(rateLimit,{max:100,timeWindow:'1 minute'})
  await app.register(multipart,{limits:{fileSize:5*1024*1024,files:1,fields:8,parts:10}})

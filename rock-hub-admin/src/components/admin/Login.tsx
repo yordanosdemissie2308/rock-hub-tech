@@ -1,6 +1,7 @@
 ﻿import {useEffect,useState,type FormEvent} from 'react'
 import {payloadApi} from '../../lib/payload-api'
 import type {AdminUser} from '../../lib/payload-api'
+import {BrandLogo} from './BrandLogo'
 type AuthMode='login'|'forgot'|'reset'
 const RESET_CONFIRMATION='If an eligible administrator account exists, password reset instructions will be sent to your email.'
 export function Login({onLogin}:{onLogin:(user:AdminUser)=>void}){
@@ -24,7 +25,7 @@ export function Login({onLogin}:{onLogin:(user:AdminUser)=>void}){
  },[])
  function changeMode(next:AuthMode){setMode(next);setError('');setNotice('');setShowPassword(false)}
  async function signIn(event:FormEvent){event.preventDefault();if(busy)return;setBusy(true);setError('');setNotice('')
-  try{await payloadApi.login(email.trim(),password);const user=await payloadApi.me();if(user.collection!=='admins')throw new Error('This account is not authorized for Rock Hub administration.');setPassword('');onLogin(user)}
+  try{const user=await payloadApi.login(email.trim(),password);if(user.collection!=='admins')throw new Error('This account is not authorized for Rock Hub administration.');setPassword('');onLogin(user)}
   catch(reason){setError(reason instanceof Error?reason.message:'Unable to sign in. Check your administrator credentials.')}
   finally{setBusy(false)}
  }
@@ -43,8 +44,8 @@ export function Login({onLogin}:{onLogin:(user:AdminUser)=>void}){
   finally{setBusy(false)}
  }
  const passwordInput=(id:string,value:string,onChange:(value:string)=>void,autocomplete:string,minimum?:number)=><div className="password-field"><input id={id} autoComplete={autocomplete} type={showPassword?'text':'password'} minLength={minimum} required value={value} onChange={event=>onChange(event.target.value)} /><button type="button" className="password-toggle" aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} onClick={()=>setShowPassword(show=>!show)}>{showPassword?'Hide':'Show'}</button></div>
- return <main className="auth-shell"><div className="auth-aside"><div className="brand"><span className="brand-mark">RH</span><span><strong>ROCK HUB</strong><small>TECHNOLOGIES</small></span></div><div><p className="eyebrow gold">CONTENT ADMINISTRATION</p><h1>{mode==='login'?'Manage your published stories and conversations.':mode==='forgot'?'Recover your administrator account.':'Choose a new administrator password.'}</h1><p>Secure access for active Rock Hub administrators.</p></div><small>Protected with Supabase Auth and HttpOnly sessions.</small></div>
-  <section className="auth-main"><form className="panel auth-panel" onSubmit={event=>{event.preventDefault();if(mode==='login')void signIn(event);else if(mode==='forgot')void requestReset(event);else void updatePassword(event)}}>
+ return <main className="auth-shell"><div className="auth-aside"><div className="brand"><BrandLogo className="auth-aside-logo"/></div><div><p className="eyebrow gold">CONTENT ADMINISTRATION</p><h1>{mode==='login'?'Manage your published stories and conversations.':mode==='forgot'?'Recover your administrator account.':'Choose a new administrator password.'}</h1><p>Secure access for active Rock Hub administrators.</p></div><small>Protected with Supabase Auth and HttpOnly sessions.</small></div>
+  <section className="auth-main"><BrandLogo className="auth-main-logo"/><form className="panel auth-panel" onSubmit={event=>{event.preventDefault();if(mode==='login')void signIn(event);else if(mode==='forgot')void requestReset(event);else void updatePassword(event)}}>
    <p className="eyebrow">{mode==='login'?'WELCOME BACK':mode==='forgot'?'ACCOUNT RECOVERY':'SECURE PASSWORD RESET'}</p>
    <h2>{mode==='login'?'Sign in to Rock Hub':mode==='forgot'?'Forgot your password?':'Set a new password'}</h2>
    <p className="muted">{mode==='login'?'Use your administrator account to continue.':mode==='forgot'?'Enter your administrator email. If eligible, we will send reset instructions.':'Enter and confirm your new password below.'}</p>

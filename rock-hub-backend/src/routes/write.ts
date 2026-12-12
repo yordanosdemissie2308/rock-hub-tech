@@ -1,4 +1,4 @@
-import type {FastifyInstance,FastifyRequest} from 'fastify'
+﻿import type {FastifyInstance,FastifyRequest} from 'fastify'
 import {randomUUID} from 'node:crypto'
 import {performance} from 'node:perf_hooks'
 import sharp from 'sharp'
@@ -6,29 +6,28 @@ import {z} from 'zod'
 import {supabaseAdmin} from '../config/supabase.js'
 import {table} from '../repositories/database.js'
 import {env} from '../config/env.js'
-import {categoryInput,externalMediaInput,inquiryInput,inquiryStatusInput,postInput} from '../lib/schemas.js'
+import {categoryInput,externalMediaInput,inquiryInput,inquiryStatusInput,postInput,postPatchInput} from '../lib/schemas.js'
 import {createInquiry,inquiryServices} from '../services/inquiries.js'
-import {newPostRecord} from '../services/posts.js'
+import {newPostRecord,postUpdateRecord} from '../services/posts.js'
 import {fail} from '../lib/errors.js'
-import {checked,camel,dbFail} from './read.js'
+import {checked,camel,dbFail,destinationEnabled} from './read.js'
 import {requireAdmin} from './auth.js'
 
 const ok=(data:unknown,message='OK')=>({success:true,data,message})
 export async function registerWriteRoutes(app:FastifyInstance){
- app.post('/api/posts',{preHandler:requireAdmin},async(req:FastifyRequest)=>{const p=postInput.parse(req.body);if(!p.content)fail(400,'Post content is required','VALIDATION_ERROR');const id=randomUUID();const item=checked(await table('posts').insert(newPostRecord(p,id,req.admin!.id)).select('*').single());if(p.tags?.length){const r=await table('post_tags').insert(p.tags.map((tag_id,position)=>({post_id:id,tag_id,position})));if(r.error)dbFail(r.error)}return ok(camel(item),'Created')})
+ app.post('/api/posts',{preHandler:requireAdmin},async(req:FastifyRequest)=>{const p=postInput.parse(req.body);if(!p.content)fail(400,'Post content is required','VALIDATION_ERROR');const destination=p.destination??'both',supportsDestination=await destinationEnabled();if(!supportsDestination&&destination!=='both')fail(503,'Apply the reviewed post destinations migration before targeting Blog or Insights','SCHEMA_MIGRATION_REQUIRED');const id=randomUUID();const record:any=newPostRecord(p,id,req.admin!.id);if(!supportsDestination)delete record.destination;const item=checked(await table('posts').insert(record).select('*').single());if(p.tags?.length){const r=await table('post_tags').insert(p.tags.map((tag_id,position)=>({post_id:id,tag_id,position})));if(r.error)dbFail(r.error)}return ok(camel(item),'Created')})
  app.patch('/api/posts/:id',{preHandler:requireAdmin},async(req:FastifyRequest)=>{
-  const id=(req.params as {id:string}).id,p=postInput.partial().strict().parse(req.body)
+  const id=(req.params as {id:string}).id,p=postPatchInput.parse(req.body)
   const current=await table('posts').select('_status,published_at').eq('id',id).maybeSingle()
   if(current.error)dbFail(current.error);if(!current.data)fail(404,'Post not found','NOT_FOUND')
-  const nextStatus=p._status??current.data._status
-  const b:any={updated_by:req.admin!.id,updated_at:new Date().toISOString()}
-  for(const[k,v]of Object.entries(p)){const key=({featuredImage:'featured_image_id',category:'category_id',publishedAt:'published_at'} as any)[k]??k;if(!['tags','_status'].includes(k))b[key]=v}
-  if(p._status!==undefined)b._status=p._status
-  if(nextStatus==='published'&&(p.publishedAt===null||(p.publishedAt===undefined&&!current.data.published_at)))b.published_at=new Date().toISOString()
+  const supportsDestination=await destinationEnabled()
+  if(!supportsDestination&&p.destination&&p.destination!=='both')fail(503,'Apply the reviewed post destinations migration before targeting Blog or Insights','SCHEMA_MIGRATION_REQUIRED')
+  const b:any=postUpdateRecord(current.data,p,req.admin!.id)
+  if('destination'in b&&!supportsDestination)delete b.destination
   if(p.tags){const tags=await supabaseAdmin.rpc('replace_post_tags',{p_post_id:id,p_tag_ids:p.tags});if(tags.error)dbFail(tags.error)}
   return ok(camel(checked(await table('posts').update(b).eq('id',id).select('*').single())),'Updated')
  })
- app.delete('/api/posts/:id',{preHandler:requireAdmin},async(req:FastifyRequest)=>{checked(await table('posts').delete().eq('id',(req.params as any).id).select('id').single());return ok(null,'Deleted')})
+ app.delete('/api/posts/:id',{preHandler:requireAdmin},async(req:FastifyRequest)=>{const id=(req.params as any).id;let result=await table('posts').delete().eq('id',id).select('id').single();if(result.error?.code==='23503'){const tags=await table('post_tags').delete().eq('post_id',id);if(tags.error)dbFail(tags.error);result=await table('posts').delete().eq('id',id).select('id').single()}checked(result);return ok(null,'Deleted')})
  app.post('/api/blog-categories',{preHandler:requireAdmin},async(req:FastifyRequest)=>ok(camel(checked(await table('blog_categories').insert({id:randomUUID(),...categoryInput.parse(req.body)}).select('*').single())),'Created'))
  app.post('/api/tags',{preHandler:requireAdmin},async(req:FastifyRequest)=>{const p=z.object({name:z.string().trim().min(1).max(120),parentId:z.string().nullable().optional()}).strict().parse(req.body);return ok(camel(checked(await table('tags').insert({id:randomUUID(),name:p.name,parent_id:p.parentId??null}).select('*').single())),'Created')})
  app.post('/api/folders',{preHandler:requireAdmin},async(req:FastifyRequest)=>{const p=z.object({name:z.string().trim().min(1).max(120),parentId:z.string().nullable().optional()}).strict().parse(req.body);return ok(camel(checked(await table('folders').insert({id:randomUUID(),name:p.name,parent_id:p.parentId??null}).select('*').single())),'Created')})
