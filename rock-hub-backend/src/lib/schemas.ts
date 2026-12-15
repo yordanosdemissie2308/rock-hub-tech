@@ -20,3 +20,48 @@ function safeContentValue(value:unknown,depth=0):boolean{
 }
 const siteContentValue=z.custom<Record<string,unknown>>(value=>Boolean(value)&&typeof value==='object'&&!Array.isArray(value)&&safeContentValue(value)&&JSON.stringify(value).length<=250_000,{message:'Website content is not valid or is too large'})
 export const siteContentInput=z.object({data:siteContentValue}).strict()
+const optionalUrl=z.string().trim().url().max(2048).refine(value=>{try{return ['http:','https:'].includes(new URL(value).protocol)}catch{return false}},{message:'Only HTTP and HTTPS URLs are accepted'}).or(z.literal('')).optional().nullable()
+const optionalText=(max:number)=>z.string().trim().max(max).optional().nullable().or(z.literal(''))
+const capabilitiesSchema=z.array(z.string().trim().min(1).max(160)).max(50).default([])
+
+export const projectStatusSchema=z.enum(['draft','published','archived'])
+export const projectPlatformSchema=z.enum(['Website','Mobile Application','Website and Mobile Application','Digital Platform','Other'])
+
+const projectBase={
+ name:z.string().trim().min(1).max(180),
+ slug:z.string().trim().min(1).max(190).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+ shortDescription:optionalText(500),
+ description:optionalText(10000),
+ sector:optionalText(120),
+ platformType:projectPlatformSchema.default('Website'),
+ websiteUrl:optionalUrl,
+ androidUrl:optionalUrl,
+ iosUrl:optionalUrl,
+ additionalUrl:optionalUrl,
+ logoUrl:optionalUrl,
+ coverImageUrl:optionalUrl,
+ capabilities:capabilitiesSchema,
+ status:projectStatusSchema.default('draft'),
+ featured:z.boolean().default(false),
+ displayOrder:z.coerce.number().int().min(-9999).max(999999).default(0),
+}
+
+export const projectInput=z.object(projectBase).strict()
+export const projectPatchInput=z.object({
+ name:projectBase.name.optional(),
+ slug:projectBase.slug.optional(),
+ shortDescription:projectBase.shortDescription,
+ description:projectBase.description,
+ sector:projectBase.sector,
+ platformType:projectPlatformSchema.optional(),
+ websiteUrl:optionalUrl,
+ androidUrl:optionalUrl,
+ iosUrl:optionalUrl,
+ additionalUrl:optionalUrl,
+ logoUrl:optionalUrl,
+ coverImageUrl:optionalUrl,
+ capabilities:z.array(z.string().trim().min(1).max(160)).max(50).optional(),
+ status:projectStatusSchema.optional(),
+ featured:z.boolean().optional(),
+ displayOrder:z.coerce.number().int().min(-9999).max(999999).optional(),
+}).strict()

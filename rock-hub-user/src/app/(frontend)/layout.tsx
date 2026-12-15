@@ -3,6 +3,7 @@ import { Header, Footer } from '@/components/CompanySite'
 import { ScrollToTop } from '@/components/BlogComponents'
 import { RevealSections } from '@/components/RevealSections'
 import { getSiteContent } from '@/lib/site-content'
+import { getPublicProjects } from '@/lib/projects'
 import './styles.css'
 
 export const metadata: Metadata = {
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const content = await getSiteContent()
-  const projects = content.portfolio.projects.filter(project => project.visible)
+  const [content, publicProjects] = await Promise.all([getSiteContent(), getPublicProjects()])
+  const projects = publicProjects.length ? publicProjects : content.portfolio.projects.filter(project => project.visible)
   return (
     <html lang="en">
       <body className="min-h-screen bg-white text-[#0E0E0E] antialiased">

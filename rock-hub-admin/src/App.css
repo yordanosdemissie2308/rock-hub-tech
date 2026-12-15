@@ -247,6 +247,7 @@ td select, .modal select, .modal input, .modal textarea, .inline-form input, .au
 .brand-loader.compact .brand-loader-copy p { margin-top: 3px; font-size: 10px; }
 @keyframes rh-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loader-ring { animation-duration: 3s; } }
+@media (max-width: 480px) { .brand-loader.full { flex-direction: column; gap: 14px; text-align: center; } .brand-loader.full .brand-loader-mark { width: min(220px, 70vw); } }
 .section-skeleton { display: grid; gap: 14px; }
 .skeleton { position: relative; overflow: hidden; border-radius: 10px; background: #191a1a; }
 .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #ffffff0d, transparent); transform: translateX(-100%); animation: rh-shimmer 1.3s infinite; }

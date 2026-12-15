@@ -175,14 +175,14 @@ export function Icon({
   )
 }
 
-export function Brand({ light = false }: { light?: boolean }) {
+export function Brand() {
   return (
     <a
       href="/#home"
       aria-label="Rock Hub Technology home"
-      className={`inline-flex shrink-0 items-center ${light ? 'text-white' : 'text-forest'}`}
+      className="inline-flex shrink-0 items-center"
     >
-      <Image src="/images/rock-hub-logo.jpg" alt="" width={144} height={96} className="h-14 w-[84px] object-contain sm:h-16 sm:w-24" />
+      <Image src="/images/rock-hub-logo.jpg" alt="" width={144} height={96} unoptimized loading="eager" className="h-14 w-[84px] object-contain sm:h-16 sm:w-24" />
     </a>
   )
 }

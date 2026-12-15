@@ -1,18 +1,314 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageIntro } from '@/components/CompanySite'
 import { getSiteContent } from '@/lib/site-content'
 
-export const metadata: Metadata = { title: 'About', description: 'Learn about Rock Hub Technology, our mission, vision, values, and approach to practical digital products.' }
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Discover Rock Hub Technology, our mission, vision, values, leadership, and commitment to advancing digital innovation.',
+}
 
 export default async function AboutPage() {
   const { about } = await getSiteContent()
-  return <main><PageIntro kicker={about.intro.kicker} title={about.intro.title} description={about.intro.description}/>
-    <section className="section-wrap"><p className="eyebrow dark">{about.background.eyebrow}</p><div className="mt-6 grid gap-10 lg:grid-cols-2"><h2 className="section-title">{about.background.title} <em>{about.background.accent}</em></h2><div className="space-y-5 text-sm leading-8 text-black/65">{about.background.paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div></div></section>
-    <section className="bg-[#f3f5f0] px-5 py-20 lg:px-10"><div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2"><article className="surface-card"><p className="eyebrow dark">{about.vision.label}</p><p className="mt-5 text-2xl leading-10">{about.vision.text}</p></article><article className="surface-card"><p className="eyebrow dark">{about.mission.label}</p><p className="mt-5 text-xl leading-9 text-black/70">{about.mission.text}</p></article></div></section>
-    <section className="section-wrap"><p className="eyebrow dark">{about.principles.eyebrow}</p><h2 className="section-title mt-4">{about.principles.title} <em>{about.principles.accent}</em></h2><div className="mt-10 grid gap-5 sm:grid-cols-2">{about.principles.items.map((item,index)=><article key={`${item.title}-${index}`} className="surface-card"><span className="text-xs text-[#806c38]">{String(index+1).padStart(2,'0')}</span><h3 className="mt-4 text-xl">{item.title}</h3><p className="mt-3 text-sm leading-7 text-black/65">{item.body}</p></article>)}</div></section>
-    <section className="stack-section"><div className="mx-auto max-w-7xl px-5 py-20 lg:px-10"><p className="eyebrow">{about.approach.eyebrow}</p><h2 className="section-title mt-4 text-white">{about.approach.title} <em>{about.approach.accent}</em></h2><div className="process-steps mt-10">{about.approach.steps.map((step,index)=><article key={`${step.title}-${index}`}><span>0{index+1}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></div></section>
-    <section className="section-wrap"><p className="eyebrow dark">{about.leadership.eyebrow}</p><h2 className="section-title mt-4">{about.leadership.title} <em>{about.leadership.accent}</em></h2><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{about.leadership.members.map(person=><article key={person.name} className="leader-card"><span>{person.name.split(' ').map(part=>part[0]).join('')}</span><div><h3>{person.name}</h3><p>{person.focus}</p></div></article>)}</div></section>
-    <section className="contact-band"><div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 py-16 md:flex-row md:items-center md:justify-between lg:px-10"><div><p className="eyebrow dark">{about.cta.eyebrow}</p><h2 className="section-title mt-4">{about.cta.title}</h2><p className="mt-4 max-w-xl text-sm leading-7 text-black/65">{about.cta.body}</p></div><Link href={about.cta.link.href} className="button-dark shrink-0">{about.cta.link.label} ↗</Link></div></section>
-  </main>
+
+  return (
+    <main className="overflow-hidden bg-[#fafbf8] text-[#17251e]">
+
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden bg-[#101d17] px-5 py-28 text-white sm:py-36 lg:px-10 lg:py-44">
+        <div className="absolute -right-40 -top-40 -z-10 h-[600px] w-[600px] rounded-full border border-[#c5a45b]/15" />
+        <div className="absolute -right-20 -top-20 -z-10 h-[440px] w-[440px] rounded-full border border-[#c5a45b]/20" />
+        <div className="absolute bottom-0 left-0 -z-10 h-96 w-96 rounded-full bg-[#c5a45b]/5 blur-3xl" />
+
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-5xl">
+            <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#d4b66e]">
+              <span className="h-px w-10 bg-[#d4b66e]" />
+              {about.intro.kicker}
+            </span>
+
+            <h1 className="mt-9 max-w-5xl text-5xl font-medium leading-[1.12] tracking-tight sm:text-6xl lg:text-8xl">
+              {about.intro.title}
+            </h1>
+
+            <div className="mt-10 flex max-w-3xl flex-col gap-8 sm:flex-row sm:items-start">
+              <span className="hidden h-20 w-px shrink-0 bg-[#c5a45b] sm:block" />
+              <p className="max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
+                {about.intro.description}
+              </p>
+            </div>
+
+            <div className="mt-14 flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#d4b66e]">
+              <span className="h-px w-12 bg-[#d4b66e]" />
+              Beyond Every Dimension
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* COMPANY BACKGROUND */}
+      <section className="px-5 py-24 lg:px-10 lg:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
+                {about.background.eyebrow}
+              </span>
+
+              <h2 className="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                {about.background.title}{' '}
+                <em className="font-serif font-normal text-[#a88a4c]">
+                  {about.background.accent}
+                </em>
+              </h2>
+
+              <div className="mt-9 h-px w-24 bg-[#b99a58]" />
+            </div>
+
+            <div className="space-y-7">
+              {about.background.paragraphs.map((paragraph, index) => (
+                <div
+                  key={index}
+                  className="grid grid-cols-[36px_1fr] gap-4 border-b border-black/10 pb-7 last:border-0"
+                >
+                  <span className="pt-1 text-xs tracking-widest text-[#a88a4c]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <p className="text-base leading-8 text-black/65 sm:text-lg">
+                    {paragraph}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MISSION & VISION */}
+      <section className="bg-[#f0f2ec] px-5 py-24 lg:px-10 lg:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
+              Our Purpose
+            </span>
+            <h2 className="mt-5 text-4xl font-medium tracking-tight sm:text-5xl">
+              Driven by purpose.
+              <br />
+              <em className="font-serif font-normal text-[#a88a4c]">
+                Defined by impact.
+              </em>
+            </h2>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-2">
+            <article className="vision-card group relative overflow-hidden p-8 transition duration-500 hover:-translate-y-1 sm:p-12 lg:p-14">
+              <span className="vision-mark absolute -right-8 -top-14 font-serif text-[220px] leading-none">
+                V
+              </span>
+
+              <div className="relative">
+                <span className="vision-label text-xs font-semibold uppercase tracking-[0.25em]">
+                  {about.vision.label}
+                </span>
+
+                <div className="vision-divider my-10 h-px w-16" />
+
+                <p className="vision-text max-w-xl text-2xl font-light leading-[1.65] sm:text-3xl">
+                  {about.vision.text}
+                </p>
+              </div>
+            </article>
+
+            <article className="group relative overflow-hidden border border-black/10 bg-[#fafbf8] p-8 transition duration-500 hover:-translate-y-1 sm:p-12 lg:p-14">
+              <span className="absolute -right-8 -top-14 font-serif text-[220px] leading-none text-black/[0.035]">
+                M
+              </span>
+
+              <div className="relative">
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
+                  {about.mission.label}
+                </span>
+
+                <div className="my-10 h-px w-16 bg-[#c5a45b]" />
+
+                <p className="max-w-xl text-xl leading-[1.8] text-black/70 sm:text-2xl">
+                  {about.mission.text}
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* PRINCIPLES */}
+      <section className="px-5 py-24 lg:px-10 lg:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
+                {about.principles.eyebrow}
+              </span>
+
+              <h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+                {about.principles.title}{' '}
+                <em className="font-serif font-normal text-[#a88a4c]">
+                  {about.principles.accent}
+                </em>
+              </h2>
+            </div>
+
+            <p className="max-w-sm text-sm leading-7 text-black/55">
+              The values that shape our decisions, define our culture, and
+              guide everything we build.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
+            {about.principles.items.map((item, index) => (
+              <article
+                key={`${item.title}-${index}`}
+                className="group bg-[#fafbf8] p-8 transition duration-300 hover:bg-[#14251d] hover:text-white sm:p-10"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm tracking-widest text-[#a88a4c]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-xl text-[#a88a4c] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                    ↗
+                  </span>
+                </div>
+
+                <div className="my-8 h-px w-12 bg-[#c5a45b]" />
+
+                <h3 className="text-xl font-medium sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-black/60 transition-colors group-hover:text-white/65">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* APPROACH */}
+      <section className="relative overflow-hidden bg-[#101d17] px-5 py-24 text-white lg:px-10 lg:py-32">
+        <div className="absolute -right-32 top-0 h-[500px] w-[500px] rounded-full border border-[#c5a45b]/10" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#d4b66e]">
+            {about.approach.eyebrow}
+          </span>
+
+          <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            {about.approach.title}{' '}
+            <em className="font-serif font-normal text-[#d4b66e]">
+              {about.approach.accent}
+            </em>
+          </h2>
+
+          <div className="mt-16 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {about.approach.steps.map((step, index) => (
+              <article key={`${step.title}-${index}`} className="group">
+                <span className="font-serif text-5xl font-light text-[#c5a45b]/70 transition-colors group-hover:text-[#e1c47c]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <div className="my-7 h-px w-full bg-white/15 transition-colors group-hover:bg-[#c5a45b]" />
+
+                <h3 className="text-xl font-medium">{step.title}</h3>
+
+                <p className="mt-4 text-sm leading-7 text-white/55">
+                  {step.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LEADERSHIP */}
+      <section className="px-5 py-24 lg:px-10 lg:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
+              {about.leadership.eyebrow}
+            </span>
+
+            <h2 className="mt-5 text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+              {about.leadership.title}{' '}
+              <em className="font-serif font-normal text-[#a88a4c]">
+                {about.leadership.accent}
+              </em>
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {about.leadership.members.map((person, index) => (
+              <article
+                key={person.name}
+                className="group flex items-center gap-5 border border-black/10 bg-white p-6 transition duration-300 hover:border-[#b99a58]/60 hover:shadow-xl hover:shadow-black/[0.04] sm:p-7"
+              >
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-[#b99a58]/40 bg-[#f0f2ec] font-serif text-xl text-[#947638] transition duration-300 group-hover:bg-[#14251d] group-hover:text-[#e1c47c]">
+                  {person.name
+                    .split(' ')
+                    .map((part) => part[0])
+                    .join('')}
+                </div>
+
+                <div className="min-w-0">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#a88a4c]">
+                    Leadership · {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  <h3 className="mt-2 text-lg font-semibold">
+                    {person.name}
+                  </h3>
+
+                  <p className="mt-1 text-sm leading-6 text-black/55">
+                    {person.focus}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-5 pb-20 lg:px-10 lg:pb-28">
+        <div className="relative mx-auto max-w-7xl overflow-hidden bg-[#e9ece4] px-8 py-16 sm:px-14 sm:py-20 lg:px-20">
+          <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#a88a4c]/20" />
+          <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[#a88a4c]/20" />
+
+          <div className="relative flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
+                {about.cta.eyebrow}
+              </span>
+
+              <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+                {about.cta.title}
+              </h2>
+
+              <p className="mt-5 max-w-xl text-sm leading-8 text-black/60 sm:text-base">
+                {about.cta.body}
+              </p>
+            </div>
+
+            <Link
+              href={about.cta.link.href}
+              className="inline-flex shrink-0 items-center justify-center gap-5 bg-[#14251d] px-8 py-5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#947638]"
+            >
+              {about.cta.link.label}
+              <span className="text-lg">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  )
 }

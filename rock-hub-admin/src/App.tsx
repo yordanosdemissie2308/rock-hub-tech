@@ -1,7 +1,8 @@
-import {useCallback,useEffect,useRef,useState} from 'react'
+﻿import {useCallback,useEffect,useRef,useState} from 'react'
 import {PayloadError,payloadApi} from './lib/payload-api'
 import type {AdminUser,Category,Folder,Inquiry,Media,OverviewData,Post,Tag} from './lib/payload-api'
 import {AccountView,CategoriesView,InquiriesView,MediaView,Overview,PostsView,TagsView} from './components/admin/ContentViews'
+import {ProjectsView} from './components/admin/ProjectsView'
 import {BrandLogo} from './components/admin/BrandLogo'
 import {Login} from './components/admin/Login'
 import {BrandLoader,SectionSkeleton} from './components/admin/Loading'
@@ -46,6 +47,8 @@ export default function App(){
    }else if(target==='inquiries'){
     const inquiries=await payloadApi.listAll<Inquiry>('inquiries')
     setData(current=>({...current,inquiries}))
+   }else if(target==='projects'){
+    // ProjectsView manages its own data.
    }
    loadedSections.current.set(target,Date.now())
    setLoaded(current=>{const next=new Set(current);next.add(target);return next})
@@ -102,7 +105,7 @@ export default function App(){
   history.replaceState({},'','/')
  }
 
- if(authLoading)return <BrandLoader full label="Connecting to Rock Hub…"/>
+ if(authLoading)return <BrandLoader full label="Connecting to Rock Hubâ€¦"/>
  if(!user)return <Login onLogin={signIn}/>
 
  const ready=section==='account'||loaded.has(section)
@@ -117,7 +120,7 @@ export default function App(){
    <header className="topbar"><div><span className="eyebrow">Administration</span><h1>{sections.find(item=>item.id===section)?.label}</h1></div><div className="top-actions"><span className="connection-pill"><i/> Backend connected</span><button className="button quiet" onClick={()=>void logout()}>Sign out</button></div></header>
    <main className="content">
     {loadError&&<div className="alert error" role="alert"><strong>Could not load backend data.</strong><span>{loadError}</span><button className="button quiet" onClick={()=>void refresh(section)}>Retry</button></div>}
-    {loading&&ready&&<div className="refresh-bar"><BrandLoader compact label="Refreshing latest records…"/></div>}
+    {loading&&ready&&<div className="refresh-bar"><BrandLoader compact label="Refreshing latest recordsâ€¦"/></div>}
     {loading&&!ready&&<SectionSkeleton section={section}/>}
     {ready&&section==='overview'&&<Overview overview={overview} navigate={navigate}/>}
     {ready&&section==='posts'&&<PostsView data={data} refresh={()=>refresh('posts')} refreshCategories={refreshCategories} notify={notify} manageCategories={()=>window.open('/categories','_blank','noopener,noreferrer')}/>}
@@ -125,6 +128,7 @@ export default function App(){
     {ready&&section==='tags'&&<TagsView tags={data.tags} posts={data.posts} refresh={()=>refresh('tags')} notify={notify}/>}
     {ready&&section==='media'&&<MediaView media={data.media} folders={data.folders} posts={data.posts} refresh={()=>refresh('media')} notify={notify}/>}
     {ready&&section==='inquiries'&&<InquiriesView inquiries={data.inquiries} refresh={()=>refresh('inquiries')} notify={notify}/>}
+    {section==='projects'&&<ProjectsView notify={notify}/>}
     {section==='account'&&<AccountView user={user} notify={notify}/>}
    </main>
   </div>
@@ -132,3 +136,5 @@ export default function App(){
  </div>
 }
 function sectionFromPath():Section{const segment=location.pathname.split('/').filter(Boolean)[0];return sections.some(item=>item.id===segment)?segment as Section:'overview'}
+
+

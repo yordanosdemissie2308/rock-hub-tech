@@ -45,7 +45,7 @@ export const payloadApi={
 
  login:async(email:string,password:string)=>{const user=await request<AdminUser>('/admins/login',{method:'POST',body:JSON.stringify({email,password})});sessionStorage.setItem('rh_admin_session','1');invalidateApiCache();return user},
  requestPasswordReset:(email:string)=>request<null>('/admins/password-reset',{method:'POST',body:JSON.stringify({email})}),
- completePasswordReset:(accessToken:string,password:string)=>request<null>('/admins/password-update',{method:'POST',body:JSON.stringify({accessToken,password})}),
+ completePasswordReset:(token:string,password:string)=>request<null>('/admins/password-update',{method:'POST',body:JSON.stringify(token.startsWith('eyJ')?{accessToken:token,password}:{token,password})}),
  logout:async()=>{try{return await request<{message:string}>('/admins/logout',{method:'POST'})}finally{sessionStorage.removeItem('rh_admin_session');invalidateApiCache()}},
  list:<T,>(collection:string,query='')=>cachedGet<Page<T>>('/'+collection+'?limit=100'+query),
  listAll:async<T,>(collection:string,query='')=>{const first=await payloadApi.list<T>(collection,query);if(!first.totalPages||first.totalPages<=1)return first.docs;const rest=await Promise.all(Array.from({length:first.totalPages-1},(_,index)=>payloadApi.list<T>(collection,query+'&page='+(index+2))));return [...first.docs,...rest.flatMap(page=>page.docs)]},
@@ -54,6 +54,11 @@ export const payloadApi={
  create:<T,>(collection:string,data:unknown)=>mutate(()=>request<T>('/'+collection,{method:'POST',body:JSON.stringify(data)})),
  update:<T,>(collection:string,id:string,data:unknown)=>mutate(()=>request<T>('/'+collection+'/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(data)})),
  remove:<T,>(collection:string,id:string)=>mutate(()=>request<T>('/'+collection+'/'+encodeURIComponent(id),{method:'DELETE'})),
+ adminListProjects:(query='')=>cachedGet<Page<Project>>('/admin/projects?limit=200'+query),
+ adminGetProject:(id:string)=>request<Project>('/admin/projects/'+encodeURIComponent(id)),
+ createProject:(data:unknown)=>mutate(()=>request<Project>('/admin/projects',{method:'POST',body:JSON.stringify(data)})),
+ updateProject:(id:string,data:unknown)=>mutate(()=>request<Project>('/admin/projects/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(data)})),
+ removeProject:(id:string)=>mutate(()=>request<null>('/admin/projects/'+encodeURIComponent(id),{method:'DELETE'})),
  upload:(formData:FormData,onProgress?:(percent:number,phase:'uploading'|'processing'|'retrying')=>void,idempotencyKey:string=crypto.randomUUID())=>new Promise<Media>((resolve,reject)=>{
   const send=(networkRetry:boolean,authRetry:boolean)=>{const xhr=new XMLHttpRequest();xhr.open('POST',API_URL+'/api/media');xhr.withCredentials=true;xhr.timeout=120_000;xhr.setRequestHeader('Idempotency-Key',idempotencyKey)
    const retry=(message:string,status=0)=>{if(shouldRetryUpload(status,networkRetry?0:1)){onProgress?.(0,'retrying');window.setTimeout(()=>send(false,authRetry),350)}else reject(new PayloadError(message,status))}
@@ -71,3 +76,8 @@ export const payloadApi={
  }),
  addExternalMedia:(url:string,alt:string)=>mutate(()=>request<Media>('/media/external',{method:'POST',body:JSON.stringify({url,alt})})),
 }
+export type ProjectStatus='draft'|'published'|'archived'
+export type ProjectPlatform='Website'|'Mobile Application'|'Website and Mobile Application'|'Digital Platform'|'Other'
+export type Project={id:string;name:string;slug:string;shortDescription?:string|null;description?:string|null;sector?:string|null;platformType?:ProjectPlatform|string|null;websiteUrl?:string|null;androidUrl?:string|null;iosUrl?:string|null;additionalUrl?:string|null;logoUrl?:string|null;coverImageUrl?:string|null;capabilities?:string[]|null;status:ProjectStatus;featured?:boolean;displayOrder?:number;createdAt?:string|null;updatedAt?:string|null}
+
+

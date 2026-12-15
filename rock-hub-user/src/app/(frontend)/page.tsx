@@ -6,6 +6,7 @@ import { PostCard } from '@/components/BlogComponents'
 import { getBlogPosts } from '@/lib/blog'
 import { company } from '@/lib/company'
 import { getSiteContent } from '@/lib/site-content'
+import { getPublicProjects } from '@/lib/projects'
 
 export const metadata: Metadata = {
   title: 'Home',
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [blogResult, content] = await Promise.all([getBlogPosts(), getSiteContent()])
+  const [blogResult, content, allProjects] = await Promise.all([getBlogPosts(), getSiteContent(), getPublicProjects()])
   const latestPosts = blogResult.docs.slice(0, 3)
   const home = content.home
   const hero = home.hero
@@ -22,7 +23,8 @@ export default async function HomePage() {
     ? '/images/rock-hub-logo.jpg'
     : hero.logo.url || '/images/rock-hub-logo.jpg'
   const services = content.services.items.filter(service => service.visible)
-  const projects = content.portfolio.projects.filter(project => project.visible && project.featured).slice(0, home.platforms.count)
+  const featuredProjects = allProjects.filter(project => project.featured)
+  const projects = (featuredProjects.length ? featuredProjects : allProjects).slice(0, home.platforms.count)
 
   return (
     <main>
@@ -120,6 +122,7 @@ export default async function HomePage() {
                   width={900}
                   height={900}
                   priority
+                  unoptimized={heroLogoUrl === '/images/rock-hub-logo.jpg'}
                   sizes="(max-width: 1024px) 90vw, 45vw"
                   className="hero-logo h-auto max-h-[420px] w-full max-w-[520px] object-contain transition-all duration-700 ease-out group-hover:scale-105 group-hover:drop-shadow-[0_0_35px_rgba(198,164,92,0.35)]"
                 />
@@ -221,19 +224,19 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <article key={project.slug} className="surface-card featured-project">
-              {project.image?.url && <div className="mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-[#f3f5f0]"><img src={project.image.url} alt={project.image.alt || project.name} className="h-full w-full object-cover"/></div>}
+          {projects.map((project, index) => {
+            const imageUrl = project.coverImageUrl || project.logoUrl || ''
+            return <article key={project.slug} className="surface-card featured-project">
+              {imageUrl && <div className="mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-[#f3f5f0]"><img src={imageUrl} alt={project.name} className="h-full w-full object-cover"/></div>}
               <span className="project-number">0{index + 1}</span>
-              <p className="eyebrow dark mt-5">{project.sector}</p>
+              <p className="eyebrow dark mt-5">{project.sector || 'Project'}</p>
               <h3>{project.name}</h3>
-              <p>{project.description}</p>
-              <Link href={`/technologies/${project.slug}`}>
-                View platform overview →
+              <p>{project.shortDescription || project.description}</p>
+              <Link href={'/projects/' + project.slug}>
+                View platform overview ?
               </Link>
             </article>
-          ))}
-        </div>
+          })}        </div>
       </section>
 
       {/* TECHNOLOGY STACK */}
