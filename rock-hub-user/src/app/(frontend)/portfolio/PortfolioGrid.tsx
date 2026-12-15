@@ -43,9 +43,9 @@ export function PortfolioGrid({ content, projects }: { content: ManagedPortfolio
       const mark = project.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()
       const capabilities = project.capabilities || []
       return <article key={project.slug} className="project-card">
-        <div className={`project-art project-art-${(index%6)+1}`} aria-label={`${project.name} project image`} role="img">
+        <div className={`project-art project-art-${(index%6)+1}${imageUrl ? ' has-project-image' : ''}`}>
           {imageUrl&&<img className="absolute inset-0 h-full w-full object-cover" src={imageUrl} alt={project.name}/>}
-          <span>{mark}</span><small>ROCK HUB TECHNOLOGY • PLATFORM</small>
+          {!imageUrl&&<span aria-hidden="true">{mark}</span>}<small aria-hidden="true">ROCK HUB TECHNOLOGY • PLATFORM</small>
         </div>
         <div className="project-body">
           <div className="flex items-center justify-between gap-4"><span className="project-category">{project.sector || 'Project'}</span><span className="project-number">0{index+1}</span></div>

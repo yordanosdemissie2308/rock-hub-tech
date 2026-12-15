@@ -46,12 +46,217 @@ export function Header({ navigation }: { navigation: NavigationContent }) {
   </div><nav id="mobile-nav" className={`mobile-navigation lg:hidden ${open ? 'is-open' : ''}`} aria-label="Mobile navigation" aria-hidden={!open}>{primaryLinks.map(({label,href})=><Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} tabIndex={open ? 0 : -1} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="mobile-cta" href={cta.href} tabIndex={open ? 0 : -1} onClick={()=>setOpen(false)}>{cta.label} <span aria-hidden="true">→</span></Link></nav></header>
 }
 
-export function Footer({ navigation, projects, phones }: { navigation: NavigationContent; projects: Project[]; phones: string[] }) {
+export function Footer({
+  navigation,
+  projects,
+  phones,
+}: {
+  navigation: NavigationContent
+  projects: Project[]
+  phones: string[]
+}) {
   const footer = navigation.footer
-  const copyright = footer.copyright.replaceAll('{year}', String(new Date().getFullYear())).replaceAll('{motto}', footer.motto)
-  return <footer className="site-footer"><div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 xl:grid-cols-4 lg:px-10"><div><Logo /><p className="mt-5 max-w-sm text-sm leading-7 text-white/65">{footer.description}</p><p className="mt-4 text-xs uppercase tracking-[.2em] text-[#d6b45e]">{footer.motto}</p><p className="mt-3 text-xs text-white/55">{footer.locations}</p></div><div><h2 className="footer-heading">{footer.exploreHeading}</h2><div className="footer-links">{navigation.links.slice(1).map(({label,href})=><Link key={href} href={href}>{label}</Link>)}</div></div><div><h2 className="footer-heading">{footer.platformsHeading}</h2><div className="footer-links">{projects.slice(0, footer.platformsCount).map(item=><Link key={item.slug} href={'/projects/'+item.slug}>{item.name}</Link>)}</div><Link className="footer-all" href="/portfolio">Explore the portfolio →</Link></div><div><h2 className="footer-heading">{footer.contactHeading}</h2><div className="footer-links">{phones.map(phone => <a key={phone} href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>)}</div><div className="mt-8 grid gap-3 border-t border-white/15 pt-5 text-xs text-white/55"><Link href={footer.privacy.href}>{footer.privacy.label}</Link><Link href={footer.terms.href}>{footer.terms.label}</Link></div></div></div><div className="footer-bottom">{copyright}</div></footer>
-}
 
+  const copyright = footer.copyright
+    .replaceAll('{year}', String(new Date().getFullYear()))
+    .replaceAll('{motto}', footer.motto)
+
+  const currentProjects = projects.slice(0, footer.platformsCount)
+
+  return (
+    <footer className="relative overflow-hidden bg-[#10271d] text-white">
+
+      {/* Decorative background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full border border-[#d0b16d]/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 h-[320px] w-[320px] rounded-full border border-[#d0b16d]/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-[#24543b]/20 blur-[100px]"
+      />
+
+      {/* Gold accent */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#d0b16d] to-transparent" />
+
+      <div className="relative mx-auto max-w-7xl px-5 lg:px-10">
+
+        {/* Main footer */}
+        <div className="grid gap-14 border-b border-white/10 py-16 sm:grid-cols-2 xl:grid-cols-12 xl:gap-10 xl:py-20">
+
+          {/* Brand section */}
+          <div className="xl:col-span-4">
+            <Logo />
+
+            <p className="mt-7 max-w-sm text-[15px] leading-8 text-white/65">
+              {footer.description}
+            </p>
+
+            <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-[#d0b16d]/25 bg-[#d0b16d]/[0.07] px-4 py-2.5">
+              <span className="h-2 w-2 rounded-full bg-[#d0b16d]" />
+              <span className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#e2c783]">
+                {footer.motto}
+              </span>
+            </div>
+
+            <div className="mt-8">
+              <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-white/35">
+                Our presence
+              </p>
+              <p className="mt-3 text-sm text-white/65">
+                {footer.locations}
+              </p>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div className="xl:col-span-2">
+            <h2 className="text-[11px] font-bold uppercase tracking-[.2em] text-[#d0b16d]">
+              {footer.exploreHeading}
+            </h2>
+
+            <div className="mt-7 grid gap-4">
+              {navigation.links.slice(1).map(({ label, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex w-fit items-center gap-2 text-sm text-white/65 transition-colors duration-300 hover:text-[#e2c783]"
+                >
+                  <span className="h-px w-0 bg-[#d0b16d] transition-all duration-300 group-hover:w-4" />
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Projects */}
+          <div className="xl:col-span-3">
+            <h2 className="text-[11px] font-bold uppercase tracking-[.2em] text-[#d0b16d]">
+              {footer.platformsHeading}
+            </h2>
+
+            {currentProjects.length > 0 ? (
+              <div className="mt-7 grid gap-4">
+                {currentProjects.map((project, index) => (
+                  <Link
+                    key={project.slug}
+                    href={`/projects/${project.slug}`}
+                    className="group flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3 transition-colors hover:border-[#d0b16d]/40"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="text-[10px] tabular-nums text-[#d0b16d]/60">
+                        0{index + 1}
+                      </span>
+                      <span className="text-sm text-white/65 transition-colors group-hover:text-white">
+                        {project.name}
+                      </span>
+                    </span>
+
+                    <span className="text-sm text-[#d0b16d] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+                      →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-7 text-sm leading-7 text-white/45">
+                Discover our upcoming digital solutions and projects.
+              </p>
+            )}
+
+            <Link
+              href="/portfolio"
+              className="mt-7 inline-flex items-center gap-2 text-xs font-semibold text-[#e2c783] transition-all hover:gap-4"
+            >
+              Explore our portfolio
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          {/* Contact */}
+          <div className="xl:col-span-3">
+            <h2 className="text-[11px] font-bold uppercase tracking-[.2em] text-[#d0b16d]">
+              {footer.contactHeading}
+            </h2>
+
+            <p className="mt-7 max-w-xs text-sm leading-7 text-white/60">
+              Have an idea, a challenge, or a project in mind? Let's build something meaningful together.
+            </p>
+
+            <div className="mt-6 grid gap-4">
+              {phones.map((phone) => (
+                <a
+                  key={phone}
+                  href={`tel:${phone.replaceAll(' ', '')}`}
+                  className="group flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-[#e2c783]"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#d0b16d] transition-colors group-hover:border-[#d0b16d]/40 group-hover:bg-[#d0b16d]/10">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    >
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z" />
+                    </svg>
+                  </span>
+                  {phone}
+                </a>
+              ))}
+            </div>
+
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-[#d0b16d] px-6 py-3.5 text-xs font-bold uppercase tracking-[.12em] text-[#10271d] transition-all duration-300 hover:-translate-y-1 hover:bg-[#e5ca88] hover:shadow-lg hover:shadow-black/20"
+            >
+              Start a conversation
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Bottom footer */}
+        <div className="flex flex-col gap-6 py-7 sm:flex-row sm:items-center sm:justify-between">
+
+          <p className="text-xs leading-6 text-white/45">
+            {copyright}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-6 text-xs text-white/50">
+            <Link
+              href={footer.privacy.href}
+              className="transition-colors hover:text-[#e2c783]"
+            >
+              {footer.privacy.label}
+            </Link>
+
+            <Link
+              href={footer.terms.href}
+              className="transition-colors hover:text-[#e2c783]"
+            >
+              {footer.terms.label}
+            </Link>
+
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-semibold text-[#d0b16d] transition-colors hover:text-[#f0d99e]"
+            >
+              Back to top
+              <span aria-hidden="true">↑</span>
+            </Link>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  )
+}
 export function PageIntro({ kicker, title, description }: { kicker: string; title: string; description: string }) {
   return <section className="page-intro"><div className="mx-auto max-w-7xl px-5 py-20 lg:px-10 lg:py-28"><p className="eyebrow">{kicker}</p><h1 className="display-title mt-5 max-w-4xl">{title}</h1><p className="mt-7 max-w-2xl text-base leading-8 text-white/70">{description}</p></div></section>
 }

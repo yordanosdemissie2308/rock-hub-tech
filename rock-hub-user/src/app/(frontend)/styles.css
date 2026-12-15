@@ -527,3 +527,77 @@ main p,main li { color:rgb(23 37 31 / 78%); }
 .vision-card .vision-text{color:#2a2417}
 .vision-card .vision-mark{color:rgb(124 90 26 / .09)}
 @media (min-width:1024px){.menu-toggle{display:none!important}}
+
+html { scroll-padding-top: 96px; }
+.project-art.has-project-image::before { z-index: 1; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; background: linear-gradient(180deg,transparent 58%,rgb(8 41 31 / .78)); }
+.project-art.has-project-image::after { display: none; }
+.project-art.has-project-image img { transition: transform .45s ease; }
+.project-card:hover .project-art.has-project-image img { transform: scale(1.035); }
+.project-art small { text-shadow: 0 1px 5px rgb(0 0 0 / .55); }
+.project-actions a,.text-link,.home-service a,.featured-project>a,.footer-links a,.mobile-navigation>a { transition: color .2s ease,background-color .2s ease; }
+.form-label input,.form-label select,.form-label textarea { min-height: 48px; border-radius: 7px; padding: 13px 14px; font: inherit; transition: border-color .2s ease,box-shadow .2s ease; }
+.form-label input:focus,.form-label select:focus,.form-label textarea:focus { box-shadow: 0 0 0 4px rgb(201 168 91 / .12); }
+.button-dark,.button-gold,.button-outline,.header-cta,.mobile-cta { border-radius: 6px; }
+.surface-card,.project-card,.stack-card { border-radius: 8px; }
+.project-card { min-width: 0; }
+.project-body h2,.project-summary,.project-detail p,.project-detail li { overflow-wrap: anywhere; }
+.menu-toggle:active,.button-dark:active,.button-gold:active,.header-cta:active { transform: translateY(1px); }
+@media (max-width: 640px) {
+  .home-hero .hero-proof { gap: 8px 14px; }
+  .home-hero .hero-proof span { font-size: 8px; }
+  .mobile-navigation.is-open { max-height: min(80vh, 620px); overflow-y: auto; }
+  .project-body { padding: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-art.has-project-image img { transition: none; }
+}
+/* Technology ecosystem */
+.tech-ecosystem{margin-top:10px}
+.tech-ecosystem-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tech-ecosystem-note{display:inline-flex;align-items:center;gap:10px;border:1px solid rgb(16 39 29 / .12);background:#fff;padding:10px 14px;color:#24543b;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tech-note-dot{width:7px;height:7px;border-radius:999px;background:#d0b16d;box-shadow:0 0 0 5px rgb(208 177 109 / .12)}
+.tech-controls{margin-top:28px;display:grid;gap:16px}
+.tech-search input{width:min(520px,100%);border:1px solid rgb(16 39 29 / .16);background:#fff;padding:14px 16px;font-size:14px;color:#202720;transition:border-color .2s ease,box-shadow .2s ease}
+.tech-search input:focus{outline:none;border-color:#b99a58;box-shadow:0 0 0 4px rgb(208 177 109 / .12)}
+.tech-filters{display:flex;flex-wrap:wrap;gap:10px}
+.tech-tracks{margin-top:28px;display:grid;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tech-track{overflow:hidden}
+.tech-track-inner{display:flex;gap:14px;width:max-content;animation:tech-marquee linear infinite;will-change:transform;padding:4px 2px}
+.tech-track-inner.is-reverse{animation-name:tech-marquee-reverse}
+.tech-track:hover .tech-track-inner,.tech-track:focus-within .tech-track-inner{animation-play-state:paused}
+.tech-tile{display:flex;align-items:center;gap:14px;min-width:220px;padding:14px 16px;border:1px solid rgb(16 39 29 / .10);background:linear-gradient(180deg,#ffffff,#fbfaf6);box-shadow:0 8px 24px rgb(16 39 29 / .04);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease}
+.tech-tile:hover,.tech-tile:focus-visible{transform:translateY(-3px);border-color:rgb(208 177 109 / .7);box-shadow:0 14px 30px rgb(16 39 29 / .09),0 0 0 1px rgb(208 177 109 / .18);outline:none}
+.tech-tile-mark{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid rgb(208 177 109 / .35);font-size:12px;font-weight:700;letter-spacing:.04em}
+.tech-tile-body{min-width:0;display:grid;gap:4px}
+.tech-tile-name{font-size:14px;font-weight:600;color:#17251e;white-space:nowrap}
+.tech-tile-cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6b746d;white-space:nowrap}
+@keyframes tech-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tech-marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.tech-ecosystem-compact .tech-track-inner{animation-duration:34s}
+@media (max-width: 768px){
+ .tech-tile{min-width:190px;padding:12px 14px}
+ .tech-tracks{mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+ .tech-ecosystem-head{align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){
+ .tech-track-inner,.tech-track-inner.is-reverse{animation:none;flex-wrap:wrap;width:auto}
+ .tech-tracks{overflow:visible;mask-image:none}
+ .tech-track{overflow:visible}
+}
+/* light tech ecosystem when placed on dark sections */
+.tech-preview-light .eyebrow.dark,.tech-preview-light .eyebrow{color:#d0b16d}
+.tech-preview-light .section-title{color:#f7f6f1}
+.tech-preview-light .section-title em{color:#d0b16d}
+.tech-preview-light p,.tech-preview-light .text-black\/65{color:rgb(247 246 241 / .72)!important}
+.tech-preview-light .text-black\/55,.tech-preview-light .text-black\/45{color:rgb(247 246 241 / .55)!important}
+.tech-preview-light .tech-ecosystem-note{background:rgb(255 255 255 / .06);border-color:rgb(208 177 109 / .25);color:#f0e6c8}
+.tech-preview-light .tech-search input{background:rgb(255 255 255 / .06);border-color:rgb(255 255 255 / .16);color:#f7f6f1}
+.tech-preview-light .tech-search input::placeholder{color:rgb(247 246 241 / .45)}
+.tech-preview-light .category-chip{border-color:rgb(255 255 255 / .18);color:rgb(247 246 241 / .75)}
+.tech-preview-light .category-chip:hover{border-color:#d0b16d;color:#f0e6c8}
+.tech-preview-light .category-chip-active{background:#d0b16d;color:#10271d;border-color:#d0b16d}
+.tech-preview-light .tech-tile{background:linear-gradient(180deg,rgb(255 255 255 / .1),rgb(255 255 255 / .04));border-color:rgb(255 255 255 / .12)}
+.tech-preview-light .tech-tile-name{color:#f7f6f1}
+.tech-preview-light .tech-tile-cat{color:rgb(247 246 241 / .55)}
+.tech-preview-light .empty-state{background:rgb(255 255 255 / .04);border-color:rgb(208 177 109 / .35)}
+.tech-preview-light .empty-state .text-\[\#17251e\]{color:#f7f6f1}
