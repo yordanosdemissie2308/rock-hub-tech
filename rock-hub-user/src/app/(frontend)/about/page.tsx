@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getSiteContent } from '@/lib/site-content'
@@ -12,34 +13,35 @@ export default async function AboutPage() {
   const { about } = await getSiteContent()
 
   return (
-    <main className="overflow-hidden bg-[#fafbf8] text-[#17251e]">
+    <main className="overflow-hidden bg-[#fafbf8] text-[#26332b]">
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#101d17] px-5 py-28 text-white sm:py-36 lg:px-10 lg:py-44">
-        <div className="absolute -right-40 -top-40 -z-10 h-[600px] w-[600px] rounded-full border border-[#c5a45b]/15" />
-        <div className="absolute -right-20 -top-20 -z-10 h-[440px] w-[440px] rounded-full border border-[#c5a45b]/20" />
-        <div className="absolute bottom-0 left-0 -z-10 h-96 w-96 rounded-full bg-[#c5a45b]/5 blur-3xl" />
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#f8f8f0] via-[#edf1e8] to-[#e4eadf] px-5 py-28 sm:py-36 lg:px-10 lg:py-44">
+        <div className="absolute -right-40 -top-40 -z-10 h-[600px] w-[600px] rounded-full border border-[#c5a45b]/25" />
+        <div className="absolute -right-20 -top-20 -z-10 h-[440px] w-[440px] rounded-full border border-[#789477]/25" />
+        <div className="absolute bottom-0 left-0 -z-10 h-96 w-96 rounded-full bg-[#789477]/15 blur-3xl" />
+        <div className="absolute right-[20%] top-[25%] -z-10 h-64 w-64 rounded-full bg-[#c5a45b]/10 blur-3xl" />
 
         <div className="mx-auto max-w-7xl">
           <div className="max-w-5xl">
-            <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#d4b66e]">
-              <span className="h-px w-10 bg-[#d4b66e]" />
+            <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#947638]">
+              <span className="h-px w-10 bg-[#b99a58]" />
               {about.intro.kicker}
             </span>
 
-            <h1 className="mt-9 max-w-5xl text-5xl font-medium leading-[1.12] tracking-tight sm:text-6xl lg:text-8xl">
+            <h1 className="mt-9 max-w-5xl text-5xl font-medium leading-[1.12] tracking-tight text-[#263b30] sm:text-6xl lg:text-8xl">
               {about.intro.title}
             </h1>
 
             <div className="mt-10 flex max-w-3xl flex-col gap-8 sm:flex-row sm:items-start">
-              <span className="hidden h-20 w-px shrink-0 bg-[#c5a45b] sm:block" />
-              <p className="max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
+              <span className="hidden h-20 w-px shrink-0 bg-[#b99a58] sm:block" />
+              <p className="max-w-2xl text-base leading-8 text-[#526157] sm:text-lg">
                 {about.intro.description}
               </p>
             </div>
 
-            <div className="mt-14 flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#d4b66e]">
-              <span className="h-px w-12 bg-[#d4b66e]" />
+            <div className="mt-14 flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#947638]">
+              <span className="h-px w-12 bg-[#b99a58]" />
               Beyond Every Dimension
             </div>
           </div>
@@ -55,7 +57,7 @@ export default async function AboutPage() {
                 {about.background.eyebrow}
               </span>
 
-              <h2 className="mt-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              <h2 className="mt-6 text-4xl font-medium leading-tight tracking-tight text-[#263b30] sm:text-5xl lg:text-6xl">
                 {about.background.title}{' '}
                 <em className="font-serif font-normal text-[#a88a4c]">
                   {about.background.accent}
@@ -69,12 +71,12 @@ export default async function AboutPage() {
               {about.background.paragraphs.map((paragraph, index) => (
                 <div
                   key={index}
-                  className="grid grid-cols-[36px_1fr] gap-4 border-b border-black/10 pb-7 last:border-0"
+                  className="grid grid-cols-[36px_1fr] gap-4 border-b border-[#315b43]/10 pb-7 last:border-0"
                 >
                   <span className="pt-1 text-xs tracking-widest text-[#a88a4c]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <p className="text-base leading-8 text-black/65 sm:text-lg">
+                  <p className="text-base leading-8 text-[#526157] sm:text-lg">
                     {paragraph}
                   </p>
                 </div>
@@ -91,7 +93,7 @@ export default async function AboutPage() {
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
               Our Purpose
             </span>
-            <h2 className="mt-5 text-4xl font-medium tracking-tight sm:text-5xl">
+            <h2 className="mt-5 text-4xl font-medium tracking-tight text-[#263b30] sm:text-5xl">
               Driven by purpose.
               <br />
               <em className="font-serif font-normal text-[#a88a4c]">
@@ -101,26 +103,26 @@ export default async function AboutPage() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="vision-card group relative overflow-hidden p-8 transition duration-500 hover:-translate-y-1 sm:p-12 lg:p-14">
-              <span className="vision-mark absolute -right-8 -top-14 font-serif text-[220px] leading-none">
+            <article className="vision-card group relative overflow-hidden border border-[#c5a66b]/35 bg-gradient-to-br from-[#e4ebdf] to-[#f7f7ef] p-8 shadow-sm transition duration-500 hover:-translate-y-1 hover:border-[#c5a66b]/70 hover:shadow-xl hover:shadow-[#789477]/15 sm:p-12 lg:p-14">
+              <span className="absolute -right-8 -top-14 font-serif text-[220px] leading-none text-[#315b43]/[0.07]">
                 V
               </span>
 
               <div className="relative">
-                <span className="vision-label text-xs font-semibold uppercase tracking-[0.25em]">
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
                   {about.vision.label}
                 </span>
 
-                <div className="vision-divider my-10 h-px w-16" />
+                <div className="my-10 h-px w-16 bg-[#b99a58]" />
 
-                <p className="vision-text max-w-xl text-2xl font-light leading-[1.65] sm:text-3xl">
+                <p className="max-w-xl text-2xl font-light leading-[1.65] text-[#354b3c] sm:text-3xl">
                   {about.vision.text}
                 </p>
               </div>
             </article>
 
-            <article className="group relative overflow-hidden border border-black/10 bg-[#fafbf8] p-8 transition duration-500 hover:-translate-y-1 sm:p-12 lg:p-14">
-              <span className="absolute -right-8 -top-14 font-serif text-[220px] leading-none text-black/[0.035]">
+            <article className="group relative overflow-hidden border border-[#315b43]/10 bg-[#fafbf8] p-8 transition duration-500 hover:-translate-y-1 hover:border-[#c5a66b]/60 hover:bg-[#edf1e8] hover:shadow-xl hover:shadow-[#789477]/15 sm:p-12 lg:p-14">
+              <span className="absolute -right-8 -top-14 font-serif text-[220px] leading-none text-[#315b43]/[0.045]">
                 M
               </span>
 
@@ -131,7 +133,7 @@ export default async function AboutPage() {
 
                 <div className="my-10 h-px w-16 bg-[#c5a45b]" />
 
-                <p className="max-w-xl text-xl leading-[1.8] text-black/70 sm:text-2xl">
+                <p className="max-w-xl text-xl leading-[1.8] text-[#526157] sm:text-2xl">
                   {about.mission.text}
                 </p>
               </div>
@@ -149,7 +151,7 @@ export default async function AboutPage() {
                 {about.principles.eyebrow}
               </span>
 
-              <h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+              <h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-tight text-[#263b30] sm:text-5xl lg:text-6xl">
                 {about.principles.title}{' '}
                 <em className="font-serif font-normal text-[#a88a4c]">
                   {about.principles.accent}
@@ -157,17 +159,17 @@ export default async function AboutPage() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-7 text-black/55">
+            <p className="max-w-sm text-sm leading-7 text-[#657168]">
               The values that shape our decisions, define our culture, and
               guide everything we build.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-px border border-black/10 bg-black/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-px border border-[#315b43]/10 bg-[#315b43]/10 sm:grid-cols-2 lg:grid-cols-3">
             {about.principles.items.map((item, index) => (
               <article
                 key={`${item.title}-${index}`}
-                className="group bg-[#fafbf8] p-8 transition duration-300 hover:bg-[#14251d] hover:text-white sm:p-10"
+                className="group bg-[#fafbf8] p-8 text-[#26332b] transition duration-300 hover:bg-[#e9eee5] hover:shadow-lg hover:shadow-[#315b43]/10 sm:p-10"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm tracking-widest text-[#a88a4c]">
@@ -178,13 +180,13 @@ export default async function AboutPage() {
                   </span>
                 </div>
 
-                <div className="my-8 h-px w-12 bg-[#c5a45b]" />
+                <div className="my-8 h-px w-12 bg-[#c5a45b] transition-all duration-300 group-hover:w-20" />
 
-                <h3 className="text-xl font-medium sm:text-2xl">
+                <h3 className="text-xl font-medium text-[#263b30] sm:text-2xl">
                   {item.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-7 text-black/60 transition-colors group-hover:text-white/65">
+                <p className="mt-4 text-sm leading-7 text-[#526157] transition-colors group-hover:text-[#354b3c]">
                   {item.body}
                 </p>
               </article>
@@ -194,33 +196,40 @@ export default async function AboutPage() {
       </section>
 
       {/* APPROACH */}
-      <section className="relative overflow-hidden bg-[#101d17] px-5 py-24 text-white lg:px-10 lg:py-32">
-        <div className="absolute -right-32 top-0 h-[500px] w-[500px] rounded-full border border-[#c5a45b]/10" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#edf1e8] via-[#f7f7ef] to-[#e4eadf] px-5 py-24 lg:px-10 lg:py-32">
+        <div className="absolute -right-32 top-0 h-[500px] w-[500px] rounded-full border border-[#c5a45b]/25" />
+        <div className="absolute -right-16 top-16 h-[350px] w-[350px] rounded-full border border-[#789477]/20" />
+        <div className="absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-[#789477]/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#d4b66e]">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#947638]">
             {about.approach.eyebrow}
           </span>
 
-          <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-tight tracking-tight text-[#263b30] sm:text-5xl lg:text-6xl">
             {about.approach.title}{' '}
-            <em className="font-serif font-normal text-[#d4b66e]">
+            <em className="font-serif font-normal text-[#a88a4c]">
               {about.approach.accent}
             </em>
           </h2>
 
-          <div className="mt-16 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-10 border-t border-[#315b43]/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {about.approach.steps.map((step, index) => (
-              <article key={`${step.title}-${index}`} className="group">
-                <span className="font-serif text-5xl font-light text-[#c5a45b]/70 transition-colors group-hover:text-[#e1c47c]">
+              <article
+                key={`${step.title}-${index}`}
+                className="group rounded-lg border border-transparent p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c5a66b]/35 hover:bg-white/70 hover:shadow-lg hover:shadow-[#315b43]/5"
+              >
+                <span className="font-serif text-5xl font-light text-[#b99a58] transition-colors group-hover:text-[#947638]">
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <div className="my-7 h-px w-full bg-white/15 transition-colors group-hover:bg-[#c5a45b]" />
+                <div className="my-7 h-px w-full bg-[#315b43]/15 transition-colors group-hover:bg-[#c5a45b]" />
 
-                <h3 className="text-xl font-medium">{step.title}</h3>
+                <h3 className="text-xl font-medium text-[#263b30]">
+                  {step.title}
+                </h3>
 
-                <p className="mt-4 text-sm leading-7 text-white/55">
+                <p className="mt-4 text-sm leading-7 text-[#657168]">
                   {step.body}
                 </p>
               </article>
@@ -237,7 +246,7 @@ export default async function AboutPage() {
               {about.leadership.eyebrow}
             </span>
 
-            <h2 className="mt-5 text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="mt-5 text-4xl font-medium tracking-tight text-[#263b30] sm:text-5xl lg:text-6xl">
               {about.leadership.title}{' '}
               <em className="font-serif font-normal text-[#a88a4c]">
                 {about.leadership.accent}
@@ -249,9 +258,9 @@ export default async function AboutPage() {
             {about.leadership.members.map((person, index) => (
               <article
                 key={person.name}
-                className="group flex items-center gap-5 border border-black/10 bg-white p-6 transition duration-300 hover:border-[#b99a58]/60 hover:shadow-xl hover:shadow-black/[0.04] sm:p-7"
+                className="group flex items-center gap-5 rounded-lg border border-[#315b43]/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#c5a66b]/60 hover:bg-[#f4f6ef] hover:shadow-xl hover:shadow-[#315b43]/10 sm:p-7"
               >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-[#b99a58]/40 bg-[#f0f2ec] font-serif text-xl text-[#947638] transition duration-300 group-hover:bg-[#14251d] group-hover:text-[#e1c47c]">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#c5a66b]/50 bg-[#edf1e8] font-serif text-xl text-[#315b43] transition duration-300 group-hover:border-[#c5a66b] group-hover:bg-[#dce7d8] group-hover:text-[#315b43]">
                   {person.name
                     .split(' ')
                     .map((part) => part[0])
@@ -263,11 +272,11 @@ export default async function AboutPage() {
                     Leadership · {String(index + 1).padStart(2, '0')}
                   </span>
 
-                  <h3 className="mt-2 text-lg font-semibold">
+                  <h3 className="mt-2 text-lg font-semibold text-[#263b30]">
                     {person.name}
                   </h3>
 
-                  <p className="mt-1 text-sm leading-6 text-black/55">
+                  <p className="mt-1 text-sm leading-6 text-[#657168]">
                     {person.focus}
                   </p>
                 </div>
@@ -279,9 +288,10 @@ export default async function AboutPage() {
 
       {/* CTA */}
       <section className="px-5 pb-20 lg:px-10 lg:pb-28">
-        <div className="relative mx-auto max-w-7xl overflow-hidden bg-[#e9ece4] px-8 py-16 sm:px-14 sm:py-20 lg:px-20">
-          <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#a88a4c]/20" />
-          <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[#a88a4c]/20" />
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-xl border border-[#c5a66b]/25 bg-gradient-to-br from-[#edf1e8] via-[#f7f7ef] to-[#e4eadf] px-8 py-16 shadow-sm sm:px-14 sm:py-20 lg:px-20">
+          <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#a88a4c]/25" />
+          <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border border-[#a88a4c]/25" />
+          <div className="absolute -left-20 -bottom-32 h-72 w-72 rounded-full bg-[#789477]/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
@@ -289,18 +299,18 @@ export default async function AboutPage() {
                 {about.cta.eyebrow}
               </span>
 
-              <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-5 text-4xl font-medium leading-tight tracking-tight text-[#263b30] sm:text-5xl">
                 {about.cta.title}
               </h2>
 
-              <p className="mt-5 max-w-xl text-sm leading-8 text-black/60 sm:text-base">
+              <p className="mt-5 max-w-xl text-sm leading-8 text-[#526157] sm:text-base">
                 {about.cta.body}
               </p>
             </div>
 
             <Link
               href={about.cta.link.href}
-              className="inline-flex shrink-0 items-center justify-center gap-5 bg-[#14251d] px-8 py-5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#947638]"
+              className="inline-flex shrink-0 items-center justify-center gap-5 rounded-sm border border-[#315b43] bg-[#315b43] px-8 py-5 text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-lg shadow-[#315b43]/15 transition duration-300 hover:-translate-y-1 hover:border-[#c5a66b] hover:bg-[#e8eee4] hover:text-[#315b43] hover:shadow-xl"
             >
               {about.cta.link.label}
               <span className="text-lg">↗</span>

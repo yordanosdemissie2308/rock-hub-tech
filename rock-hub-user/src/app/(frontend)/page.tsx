@@ -313,46 +313,47 @@ export default async function HomePage() {
           </div>
 
           {/* LOGO VISUAL */}
-          <div className="relative mx-auto flex w-full max-w-[480px] items-center justify-center">
-            <div className="absolute aspect-square w-[95%] rounded-full border border-[#d8bd7b]/20" />
-            <div className="absolute aspect-square w-[75%] rounded-full border border-white/10" />
-            <div className="absolute aspect-square w-[55%] rounded-full border border-[#d8bd7b]/25" />
 
-            <div className="absolute h-80 w-80 rounded-full bg-[#d0b16d]/10 blur-[90px]" />
 
-            <div className="relative flex aspect-square w-[80%] items-center justify-center rounded-full border border-[#d8bd7b]/30 bg-gradient-to-br from-[#1c3b2b] via-[#10271d] to-[#0b1c14] p-9 shadow-[0_30px_100px_rgba(0,0,0,0.35)]">
-              <div className="absolute inset-4 rounded-full border border-white/[0.08]" />
-              <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full">
-                <Image
-                  src={heroLogoUrl}
-                  alt="Rock Hub Technology logo"
-                  width={420}
-                  height={420}
-                  priority
-                  unoptimized
-                  className="h-full w-full object-contain p-8"
-                />
-              </div>
-            </div>
 
-            <div className="absolute -right-1 top-[17%] rounded-2xl border border-white/10 bg-[#173526]/95 px-5 py-4 shadow-2xl backdrop-blur-xl sm:-right-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d8bd7b]">
-                Our approach
-              </p>
-              <p className="mt-1 text-sm font-semibold text-white">
-                Beyond every dimension.
-              </p>
-            </div>
+<div className="relative mx-auto flex w-full max-w-[480px] items-center justify-center">
 
-            <div className="absolute -bottom-2 left-0 rounded-2xl border border-white/10 bg-[#173526]/95 px-5 py-4 shadow-2xl backdrop-blur-xl sm:-left-7">
-              <p className="text-xs text-[#c0cbc2]">
-                Technology with purpose
-              </p>
-              <p className="mt-1 text-sm font-semibold text-[#e0c783]">
-                Ideas into impact.
-              </p>
-            </div>
-          </div>
+  {/* Ambient brand-colored glow */}
+  <div className="absolute h-[85%] w-[85%] rounded-full bg-[#9caf88]/20 blur-[85px]" />
+  <div className="absolute -left-3 top-[18%] h-32 w-32 rounded-full bg-[#d5b66d]/20 blur-[65px]" />
+  <div className="absolute -right-3 bottom-[15%] h-36 w-36 rounded-full bg-[#315b43]/15 blur-[70px]" />
+
+  {/* Elegant concentric brand rings */}
+  <div className="absolute aspect-square w-[98%] rounded-full border border-[#b99b5c]/30" />
+  <div className="absolute aspect-square w-[88%] rounded-full border border-[#789477]/25" />
+  <div className="absolute aspect-square w-[76%] rounded-full border border-[#c5a66b]/35" />
+
+  {/* Decorative orbit accents */}
+  <div className="absolute right-[10%] top-[17%] h-3 w-3 rounded-full bg-[#c5a66b] shadow-[0_0_18px_rgba(197,166,107,0.7)]" />
+  <div className="absolute bottom-[16%] left-[12%] h-2.5 w-2.5 rounded-full bg-[#789477] shadow-[0_0_16px_rgba(120,148,119,0.6)]" />
+
+  {/* Premium logo medallion */}
+  <div className="relative flex aspect-square w-[80%] items-center justify-center rounded-full border border-[#c3a66b]/60 bg-gradient-to-br from-[#fffef9] via-[#f3f3e9] to-[#e3eadc] p-9 shadow-[0_30px_90px_rgba(49,91,67,0.18),inset_0_2px_12px_rgba(255,255,255,0.9)]">
+
+    {/* Inner ornamental border */}
+    <div className="absolute inset-3 rounded-full border border-[#789477]/25" />
+    <div className="absolute inset-5 rounded-full border border-[#c5a66b]/20" />
+
+    {/* Logo surface */}
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white/45 shadow-[inset_0_0_35px_rgba(120,148,119,0.10)]">
+
+      <Image
+        src={heroLogoUrl}
+        alt="Rock Hub Technology logo"
+        width={420}
+        height={420}
+        priority
+        unoptimized
+        className="h-full w-full object-contain p-8 drop-shadow-[0_8px_12px_rgba(49,91,67,0.10)]"
+      />
+    </div>
+  </div>
+</div>
         </div>
       </section>
 

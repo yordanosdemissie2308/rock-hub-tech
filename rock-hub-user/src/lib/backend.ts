@@ -9,7 +9,7 @@ export const hasSupabasePublicRead = Boolean(supabaseUrl && supabaseKey)
 const REQUEST_TIMEOUT_MS = 10_000
 
 function failure(message: string, error: unknown) {
-  console.error(`[rock-hub] ${message}`, error instanceof Error ? error.message : error)
+  console.warn(`[rock-hub] ${message}`, error instanceof Error ? error.message : error)
 }
 
 export async function backendFetch(path: string, init: RequestInit = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
