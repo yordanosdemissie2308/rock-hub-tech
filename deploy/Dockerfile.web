@@ -1,0 +1,33 @@
+﻿FROM node:24-bookworm-slim AS builder
+WORKDIR /app
+
+RUN npm install --global pnpm@10.34.10
+
+COPY rock-hub-user/package.json rock-hub-user/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY rock-hub-user/ ./
+
+# Exclude unused Payload routes and disable the Payload wrapper
+# for the standalone public website build only.
+RUN rm -rf "src/app/(payload)" "src/app/.well-known/oauth-protected-resource" && \
+    node --input-type=module -e 'import fs from "node:fs"; const f="next.config.ts"; let c=fs.readFileSync(f,"utf8"); c=c.replace(/^import[^\n]*withPayload[^\n]*\r?\n/m,""); c=c.replace(/^export default withPayload\(nextConfig,.*\)\s*$/m,"export default nextConfig"); if(c.includes("withPayload")) throw new Error("Payload wrapper removal failed"); fs.writeFileSync(f,c)'
+
+ENV FIGMA_PUBLIC_URL=https://rockhubtech.com
+ENV NEXT_PUBLIC_SITE_URL=https://rockhubtech.com
+
+RUN pnpm build
+
+FROM node:24-bookworm-slim AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+
+EXPOSE 3000
+CMD ["node", "server.js"]
