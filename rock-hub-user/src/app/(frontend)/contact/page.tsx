@@ -6,7 +6,7 @@ import { InquiryForm } from "./InquiryForm"
 export const metadata: Metadata = { title: "Contact Us", description: "Contact Rock Hub Technology in Ethiopia and the United States or send a business inquiry." }
 export default function ContactPage() {
   return <main>
-    <PageIntro kicker="Contact Rock Hub Technology" title={Let's build the next possibility together.} description="Reach our team about partnerships, investment, technology collaboration, press, or a general inquiry." />
+/
     <section className="section-wrap grid gap-14 lg:grid-cols-[.75fr_1.25fr]">
       <aside>
         <p className="eyebrow dark">Talk with us</p>

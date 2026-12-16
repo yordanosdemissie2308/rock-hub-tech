@@ -1,5 +1,7 @@
 import path from 'path'
-import { buildFigmaConfig } from '@payloadcms/figma'
+import { buildConfig } from 'payload'
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { en as adminLanguage } from '@payloadcms/translations/languages/en'
 import { fileURLToPath } from 'url'
@@ -10,36 +12,49 @@ import { Tags } from './collections/Tags'
 import { Inquiries } from './collections/Inquiries'
 import { BlogCategories } from './collections/BlogCategories'
 import { Posts } from './collections/Posts'
+import { supabaseStorageAdapter } from './lib/supabaseStorageAdapter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const figmaOrigin = (() => {
-  try { return process.env.FIGMA_PUBLIC_URL ? new URL(process.env.FIGMA_PUBLIC_URL).origin : undefined }
-  catch { return undefined }
-})()
+const serverURL = process.env.PAYLOAD_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SITE_URL
+const configuredOrigins = (process.env.PAYLOAD_CORS_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
 
-const payloadAdminOrigins = new Set([
+const payloadAdminOrigins = Array.from(new Set([
   'http://localhost:3000',
   'http://localhost:5173',
-  ...(figmaOrigin ? [figmaOrigin] : []),
-  ...(process.env.PAYLOAD_CORS_ORIGINS || '').split(','),
-])
+  ...(serverURL ? [serverURL] : []),
+  ...configuredOrigins,
+]))
 
-export default buildFigmaConfig({
-  // The standalone Vite admin uses Payload's HttpOnly auth cookie. Keep its
-  // origin allowlist explicit; never use a wildcard for credentialed requests.
-  cors: { origins: [...payloadAdminOrigins].map((origin) => origin.trim()).filter(Boolean), headers: ['Content-Type', 'Authorization'] },
-  csrf: [...payloadAdminOrigins].map((origin) => origin.trim()).filter(Boolean),
+const databaseURL = process.env.DATABASE_URL || process.env.POSTGRES_URL || 'postgresql://postgres:postgres@127.0.0.1:5432/postgres'
+
+export default buildConfig({
+  serverURL,
+  secret: process.env.PAYLOAD_SECRET || 'REPLACE_WITH_PAYLOAD_SECRET',
+  db: postgresAdapter({
+    pool: {
+      connectionString: databaseURL,
+    },
+    // IMPORTANT: existing Supabase public schema is used by rock-hub-backend.
+    // Do not auto-push or mutate it. A reviewed migration/mapping is required
+    // before Payload can safely read/write the existing content tables.
+    schemaName: process.env.PAYLOAD_DB_SCHEMA || 'payload',
+    push: false,
+    migrationDir: path.resolve(dirname, 'migrations'),
+  }),
+  cors: {
+    origins: payloadAdminOrigins,
+    headers: ['Content-Type', 'Authorization'],
+  },
+  csrf: payloadAdminOrigins,
   admin: {
     user: Admins.slug,
-    constrainWidth: true,
-    dashboard: {
-      widgets: [],
-      defaultLayout: [
-        { widgetSlug: 'activity', width: 'full' },
-        { widgetSlug: 'collections', width: 'full' },
-      ],
+    meta: {
+      titleSuffix: '- Rock Hub CMS',
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -53,11 +68,17 @@ export default buildFigmaConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  localization: {
-    locales: [{ code: 'en', label: 'English' }],
-    fallback: true,
-    defaultLocale: 'en',
-  },
-  plugins: [mcpPlugin({})],
-  figma: {},
+  plugins: [
+    mcpPlugin({}),
+    cloudStoragePlugin({
+      collections: {
+media: {
+  adapter: supabaseStorageAdapter({
+    bucket: process.env.SUPABASE_MEDIA_BUCKET || 'blog-media',
+  }),
+  prefix: process.env.SUPABASE_MEDIA_PREFIX || 'payload-media',
+  disableLocalStorage: true,
+},      },
+    }),
+  ],
 })

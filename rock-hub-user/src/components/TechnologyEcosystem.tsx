@@ -41,9 +41,10 @@ const ITEMS: TechItem[] = [
 const CATEGORIES: TechCategory[] = ['All','Frontend','Backend','Full-Stack','Databases','ORM & Data Tools','Version Control','Cloud & Hosting','DevOps','AI & ML','Mobile','API & Integration','Testing & QA','UI/UX & Design','Architecture']
 
 function initials(name: string) {
-  const parts = name.split(/[^A-Za-z0-9+#]+/).filter(Boolean)
-  const letters = (parts.length === 1 ? parts[0].slice(0, 2) : parts.slice(0, 2).map(p => p[0])).join('')
-  return letters.toUpperCase().slice(0, 3)
+  const parts = String(name || '').split(/[^A-Za-z0-9+#]+/).filter(Boolean)
+  const first = String(parts[0] || '')
+  const letters = parts.length === 1 ? first.slice(0, 2) : parts.slice(0, 2).map((part) => String(part?.[0] || '')).join('')
+  return (letters.toUpperCase().slice(0, 3) || 'RH')
 }
 
 function tone(category: string) {
@@ -131,3 +132,4 @@ export function TechnologyEcosystem({ compact = false }: { compact?: boolean }) 
     </section>
   )
 }
+

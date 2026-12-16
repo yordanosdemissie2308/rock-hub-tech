@@ -1,4 +1,4 @@
-﻿name: Rock Hub Tech CI
+name: Rock Hub Tech CI
 
 on:
   push:
@@ -21,6 +21,33 @@ jobs:
     name: Website - Next.js and Payload
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: rockhub_payload_build
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d rockhub_payload_build"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/rockhub_payload_build
+      PAYLOAD_SECRET: ci-payload-secret-not-for-production
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      PAYLOAD_PUBLIC_SERVER_URL: http://localhost:3000
+      PAYLOAD_DB_SCHEMA: payload_ci
+      SUPABASE_URL: https://example.supabase.co
+      SUPABASE_SECRET_KEY: ci-placeholder-not-used-for-build
+      SUPABASE_MEDIA_BUCKET: blog-media
+      SUPABASE_PUBLISHABLE_KEY: ci-placeholder-public-key
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:4000
+      ROCK_HUB_BACKEND_URL: http://127.0.0.1:4000
 
     steps:
       - name: Checkout repository
