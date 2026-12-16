@@ -1,5 +1,4 @@
-@'
-# Environment secrets
+﻿# Environment secrets
 .env
 .env.*
 !.env.example
@@ -23,4 +22,3 @@ tmp-multipart-repro.mjs
 # OS files
 .DS_Store
 Thumbs.db
-'@ | Set-Content ".\.gitignore"

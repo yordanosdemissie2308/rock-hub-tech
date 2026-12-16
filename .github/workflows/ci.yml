@@ -1,0 +1,111 @@
+﻿name: Rock Hub Tech CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rock-hub-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Website - Next.js and Payload
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+          cache-dependency-path: rock-hub-user/pnpm-lock.yaml
+
+      - name: Install website dependencies
+        working-directory: rock-hub-user
+        run: pnpm install --frozen-lockfile
+
+      - name: Build website
+        working-directory: rock-hub-user
+        run: pnpm build
+
+  admin:
+    name: Admin - React and Vite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: npm
+          cache-dependency-path: rock-hub-admin/package-lock.json
+
+      - name: Install admin dependencies
+        working-directory: rock-hub-admin
+        run: npm ci
+
+      - name: Run upload tests
+        working-directory: rock-hub-admin
+        run: npm run test:upload
+
+      - name: Run lint
+        working-directory: rock-hub-admin
+        run: npm run lint
+
+      - name: Build admin
+        working-directory: rock-hub-admin
+        run: npm run build
+
+  backend:
+    name: Backend - Fastify and TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: npm
+          cache-dependency-path: rock-hub-backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: rock-hub-backend
+        run: npm ci
+
+      - name: Run backend tests
+        working-directory: rock-hub-backend
+        run: npm test
+
+      - name: Typecheck backend
+        working-directory: rock-hub-backend
+        run: npm run typecheck
+
+      - name: Build backend
+        working-directory: rock-hub-backend
+        run: npm run build
